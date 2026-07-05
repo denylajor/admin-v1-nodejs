@@ -1,0 +1,51 @@
+"use strict";
+
+export default {
+  async up(queryInterface, Sequelize) {
+    await queryInterface.createTable("users_tokens", {
+      id_token: {
+        type: Sequelize.BIGINT,
+        autoIncrement: true,
+        primaryKey: true,
+      },
+
+      user_id: {
+        type: Sequelize.BIGINT,
+        references: {
+          model: "users",
+          key: "id_user",
+        },
+        onDelete: "CASCADE",
+      },
+
+      refresh_token: {
+        type: Sequelize.TEXT,
+      },
+
+      expired_at: Sequelize.DATE,
+
+      created_at: {
+        type: Sequelize.DATE,
+        defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+      },
+
+      created_by: {
+        type: Sequelize.STRING(255),
+        allowNull: false,
+      },
+
+      update_at: {
+        type: Sequelize.DATE,
+        defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+      },
+
+      updated_by: {
+        type: Sequelize.STRING(255),
+      },
+    });
+  },
+
+  async down(queryInterface) {
+    await queryInterface.dropTable("users_tokens");
+  },
+};

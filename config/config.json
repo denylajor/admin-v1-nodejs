@@ -1,0 +1,23 @@
+{
+  "development": {
+    "username": "root",
+    "password": "lzrwashere",
+    "database": "admin-v1",
+    "host": "mysql",
+    "dialect": "mysql"
+  },
+  "test": {
+    "username": "root",
+    "password": "lzrwashere",
+    "database": "admin-v1",
+    "host": "mysql",
+    "dialect": "mysql"
+  },
+  "production": {
+    "username": "root",
+    "password": "lzrwashere",
+    "database": "admin-v1",
+    "host": "mysql",
+    "dialect": "mysql"
+  }
+}
