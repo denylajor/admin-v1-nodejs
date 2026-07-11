@@ -1,14 +1,34 @@
 import MenuService from "../services/MenuService.js";
 
-async function index(req, res) {
+async function getParentMenus(req, res) {
   try {
-    const users = await MenuService.getMenus();
+    const parentmMenu = await MenuService.getParentMenus();
 
     res.status(200).json({
       success: true,
       responseCode: 200,
       responseMessage: "Data user berhasil diambil",
-      data: users,
+      data: parentmMenu,
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      responseCode: 500,
+      responseMessage: "Internal Server Error" + err.message,
+      data: null,
+    });
+  }
+}
+
+async function getAllMenus(req, res) {
+  try {
+    const menu = await MenuService.getAllMenus();
+
+    res.status(200).json({
+      success: true,
+      responseCode: 200,
+      responseMessage: "Data user berhasil diambil",
+      data: menu,
     });
   } catch (err) {
     // console.error(err);
@@ -17,10 +37,12 @@ async function index(req, res) {
       success: false,
       responseCode: 500,
       responseMessage: "Internal Server Error" + err.message,
+      data: null,
     });
   }
 }
 
 export default {
-  index,
+  getParentMenus,
+  getAllMenus,
 };

@@ -1,9 +1,14 @@
 import MenuModel from "../models/MenuModel.js";
 
-async function getMenus() {
+async function getParentMenus() {
+  return await MenuModel.getParentMenus();
+}
+
+async function getAllMenus() {
   return await MenuModel.getAllMenus();
 }
 
 export default {
-  getMenus,
+  getParentMenus,
+  getAllMenus,
 };
