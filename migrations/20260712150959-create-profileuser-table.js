@@ -1,0 +1,62 @@
+"use strict";
+
+export default {
+  async up(queryInterface, Sequelize) {
+    await queryInterface.createTable("user_profile", {
+      id_profile: {
+        type: Sequelize.BIGINT,
+        autoIncrement: true,
+        primaryKey: true,
+      },
+
+      id_user: {
+        type: Sequelize.STRING(50),
+        allowNull: false,
+      },
+
+      nama_lengkap: {
+        type: Sequelize.STRING(50),
+        allowNull: false,
+      },
+
+      no_telp: {
+        type: Sequelize.STRING(50),
+        allowNull: false,
+      },
+
+      email: {
+        type: Sequelize.STRING(50),
+        allowNull: false,
+      },
+
+      jenis_kelamin: {
+        type: Sequelize.STRING(10),
+        allowNull: false,
+      },
+
+      alamat: Sequelize.TEXT,
+
+      created_at: {
+        type: Sequelize.DATE,
+      },
+
+      created_by: {
+        type: Sequelize.STRING(255),
+        allowNull: false,
+      },
+
+      update_at: {
+        type: Sequelize.DATE,
+        defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+      },
+
+      updated_by: {
+        type: Sequelize.STRING(255),
+      },
+    });
+  },
+
+  async down(queryInterface) {
+    await queryInterface.dropTable("user_profile");
+  },
+};

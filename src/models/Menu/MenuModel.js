@@ -1,0 +1,63 @@
+import db from "../../config/database.js";
+import deleteRecord from "../../helper/deleteRecord.js";
+import fetchRecord from "../../helper/fetchRecords.js";
+import fetchRow from "../../helper/fetchRow.js";
+import insertRecord from "../../helper/insertRecord.js";
+
+async function getParentMenu() {
+  const parentMenu = await fetchRecord({
+    table: "v_MasterMenu",
+    where: {
+      url_menu: "#",
+    },
+    orderBy: "nama_menu ASC",
+  });
+  return parentMenu;
+}
+
+async function getAllMenu() {
+  const menu = await fetchRecord({
+    table: "v_MasterMenu",
+    orderBy: "nama_menu ASC",
+  });
+
+  return menu;
+}
+
+async function addMenu(data) {
+  const addMenu = await insertRecord("menu", {
+    nama_menu: data.namaMenu,
+    url_menu: data.urlMenu,
+    parent_id: data.parentMenu,
+    sort_order: data.sortMenu,
+    show_menu: data.showMenu,
+    created_by: data.createdBy,
+    created_at: data.createdAt,
+  });
+
+  return addMenu;
+}
+
+async function getMenuById(id) {
+  const getMenuById = await fetchRow({
+    table: "v_MasterMenu",
+    where: {
+      id_menu: id,
+    },
+  });
+
+  return getMenuById;
+}
+
+async function deleteMenu(id) {
+  const deleteMenu = await deleteRecord("menu", { id_menu: id });
+  return deleteMenu;
+}
+
+export default {
+  getParentMenu,
+  getAllMenu,
+  addMenu,
+  getMenuById,
+  deleteMenu,
+};
