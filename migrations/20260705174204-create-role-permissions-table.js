@@ -9,7 +9,7 @@ export default {
         primaryKey: true,
       },
 
-      id_sgroupuser: {
+      id_jabatan: {
         type: Sequelize.BIGINT,
         allowNull: false,
         defaultValue: 0,

@@ -1,12 +1,22 @@
 import jwt from "jsonwebtoken";
-import env from "./env.js";
+import env from "../config/env.js";
 
-export function generateToken(payload) {
-  return jwt.sign(payload, env.jwt.secret, {
-    expiresIn: env.jwt.expiresIn,
-  });
-}
+export const generateToken = (user) => {
+  return jwt.sign(
+    {
+      id: user.id_user,
+      username: user.username,
+      role: user.nama_jabatan,
+      divisi: user.nama_divisi,
+      bagian: user.nama_bagian,
+    },
+    env.jwt.secret,
+    {
+      expiresIn: env.jwt.expiresIn,
+    },
+  );
+};
 
-export function verifyToken(token) {
+export const verifyToken = (token) => {
   return jwt.verify(token, env.jwt.secret);
-}
+};

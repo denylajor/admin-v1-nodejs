@@ -2,14 +2,14 @@
 
 export default {
   async up(queryInterface, Sequelize) {
-    await queryInterface.createTable("users", {
+    await queryInterface.createTable("user", {
       id_user: {
         type: Sequelize.BIGINT,
         autoIncrement: true,
         primaryKey: true,
       },
 
-      id_sgroupuser: {
+      id_jabatan: {
         type: Sequelize.BIGINT,
         allowNull: false,
         defaultValue: 0,
@@ -72,6 +72,6 @@ export default {
   },
 
   async down(queryInterface) {
-    await queryInterface.dropTable("users");
+    await queryInterface.dropTable("user");
   },
 };
