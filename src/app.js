@@ -8,7 +8,10 @@ const app = express();
 
 app.use(
   cors({
-    origin: "http://0.0.0.0:5173",
+    origin:[
+      "http://0.0.0.0:5173",
+      "http://0.0.0.0:5174"
+    ],
     credentials: true,
   }),
 );
