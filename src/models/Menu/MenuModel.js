@@ -3,6 +3,7 @@ import deleteRecord from "../../helper/deleteRecord.js";
 import fetchRecord from "../../helper/fetchRecords.js";
 import fetchRow from "../../helper/fetchRow.js";
 import insertRecord from "../../helper/insertRecord.js";
+import updateRecord from "../../helper/updateRecord.js";
 
 async function getParentMenu() {
   const parentMenu = await fetchRecord({
@@ -18,7 +19,7 @@ async function getParentMenu() {
 async function getAllMenu() {
   const menu = await fetchRecord({
     table: "v_MasterMenu",
-    orderBy: "nama_menu ASC",
+    orderBy: "sort_order ASC",
   });
 
   return menu;
@@ -36,6 +37,25 @@ async function addMenu(data) {
   });
 
   return addMenu;
+}
+
+async function updateMenu(id, data) {
+  const updateMenu = await updateRecord(
+    "menu",
+    {
+      nama_menu: data.namaMenu,
+      url_menu: data.urlMenu,
+      parent_id: data.parentMenu,
+      sort_order: data.sortMenu,
+      show_menu: data.showMenu,
+      updated_by: data.updatedBy,
+    },
+    {
+      id_menu: id,
+    },
+  );
+
+  return updateMenu;
 }
 
 async function getMenuById(id) {
@@ -60,4 +80,5 @@ export default {
   addMenu,
   getMenuById,
   deleteMenu,
+  updateMenu,
 };
