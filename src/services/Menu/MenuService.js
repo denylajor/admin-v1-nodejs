@@ -15,6 +15,9 @@ async function addMenu(data) {
 async function getMenuById(id) {
   return await MenuModel.getMenuById(id);
 }
+async function updateMenu(id,data) {
+  return await MenuModel.updateMenu(id,data);
+}
 
 async function deleteMenu(id) {
   return await MenuModel.deleteMenu(id);
@@ -26,4 +29,5 @@ export default {
   addMenu,
   getMenuById,
   deleteMenu,
+  updateMenu
 };

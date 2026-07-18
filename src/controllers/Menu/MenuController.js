@@ -86,6 +86,26 @@ async function getMenuById(req, res) {
   }
 }
 
+async function updateMenu(req, res) {
+  try {
+    const { id } = req.params;
+    const data = req.body;
+    const updateMenu = await MenuService.updateMenu(id, data);
+
+    res.status(200).json({
+      success: true,
+      responseCode: 200,
+      responseMessage: "Data Menu berhasil diupdate",
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      responseCode: 500,
+      responseMessage: "Internal Server Error " + err.message,
+    });
+  }
+}
+
 async function deleteMenu(req, res) {
   try {
     const { id } = req.params;
@@ -111,4 +131,5 @@ export default {
   addMenu,
   getMenuById,
   deleteMenu,
+  updateMenu,
 };
