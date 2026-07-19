@@ -19,7 +19,7 @@ async function getParentMenu() {
 async function getAllMenu() {
   const menu = await fetchRecord({
     table: "v_MasterMenu",
-    orderBy: "sort_order ASC",
+    orderBy: "parent_id ASC, sort_order ASC",
   });
 
   return menu;
