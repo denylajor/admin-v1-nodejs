@@ -3,7 +3,7 @@ import MenuController from "../../controllers/Menu/MenuController.js";
 import AuthMiddleware from "../../middlewares/AuthMiddleware.js";
 
 const router = express.Router();
-router.get("/",AuthMiddleware, MenuController.getAllMenu);
+router.get("/", AuthMiddleware, MenuController.getAllMenu);
 router.get("/getParentMenu", AuthMiddleware, MenuController.getParentMenu);
 router.post("/addMenu", AuthMiddleware, MenuController.addMenu);
 router.get("/getMenuById/:id", AuthMiddleware, MenuController.getMenuById);

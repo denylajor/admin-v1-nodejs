@@ -36,7 +36,7 @@ async function getPermissionParentMenu(req, res) {
     res.status(200).json({
       success: true,
       responseCode: 200,
-      responseMessage: getPermissionParentMenu,
+      responseMessage: "Data Menu Berhasil Di Dapatkan",
       data: responseData,
     });
   } catch (err) {

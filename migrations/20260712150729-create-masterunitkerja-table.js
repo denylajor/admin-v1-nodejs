@@ -15,8 +15,9 @@ export default {
       },
 
       group_unitkerja: {
-        type: Sequelize.STRING(50),
+        type: Sequelize.BIGINT(5),
         allowNull: false,
+        defaultValue: 1,
       },
 
       kode_unitkerja: {
