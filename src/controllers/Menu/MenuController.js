@@ -73,7 +73,7 @@ async function getMenuById(req, res) {
     res.status(200).json({
       success: true,
       responseCode: 200,
-      responseMessage: "Data Menu berhasil dihapus",
+      responseMessage: "Data Menu berhasil didapatkan",
       data: getMenuById,
     });
   } catch (err) {
