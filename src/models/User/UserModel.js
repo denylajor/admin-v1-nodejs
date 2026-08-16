@@ -19,6 +19,8 @@ async function login(username) {
 async function getAllUser() {
   const menu = await fetchRecord({
     table: "v_MasterUser",
+    select:
+      "id_user,nama_lengkap,username,pn,nama_divisi,nama_bagian,nama_jabatan,nama_unitkerja,group_unitkerja,kode_unitkerja,is_active",
     orderBy: "pn ASC",
   });
 

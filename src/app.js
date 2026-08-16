@@ -14,7 +14,7 @@ app.use(
       // "http://192.168.1.8:5173",
       // "http://192.168.1.8:5174",
       // "http://192.168.20.69:5173",
-      "http://192.168.18.112:5174",
+      "http://192.168.100.216:5174",
     ],
     credentials: true,
   }),
@@ -22,10 +22,15 @@ app.use(
 
 app.use(express.json());
 
+//Auth
 app.use("/api/Auth", AuthRoutes);
+//MasterMenu
 app.use("/api/MasterMenu", MenuRoutes);
+//MasterUser
 app.use("/api/MasterUser", UserRoutes);
+//Permission
 app.use("/api/Permission", PermissionRoutes);
+//UnitKerja
 app.use("/api/UnitKerja", UnitKerjaRoutes);
 
 export default app;
