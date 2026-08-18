@@ -7,12 +7,10 @@ async function getAllUser(req, res) {
     res.status(200).json({
       success: true,
       responseCode: 200,
-      responseMessage: "Data Menu berhasil didapatkan",
+      responseMessage: "Data user berhasil didapatkan",
       data: menu,
     });
   } catch (err) {
-    // console.error(err);
-
     res.status(500).json({
       success: false,
       responseCode: 500,
@@ -22,6 +20,28 @@ async function getAllUser(req, res) {
   }
 }
 
+async function isActive(req, res) {
+  try {
+    const { id } = req.params;
+    const data = req.body;
+
+    const respose = await UserService.isActive(id, data);
+
+    res.status(200).json({
+      success: true,
+      responseCode: 200,
+      responseMessage: "Data user berhasil diupdate",
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      responseCode: 500,
+      responseMessage: "Internal Server Error " + err.message,
+    });
+  }
+}
+
 export default {
   getAllUser,
+  isActive,
 };

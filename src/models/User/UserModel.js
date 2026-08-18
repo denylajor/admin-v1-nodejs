@@ -3,6 +3,7 @@ import deleteRecord from "../../helper/deleteRecord.js";
 import fetchRecord from "../../helper/fetchRecords.js";
 import fetchRow from "../../helper/fetchRow.js";
 import insertRecord from "../../helper/insertRecord.js";
+import updateRecord from "../../helper/updateRecord.js";
 
 async function login(username) {
   const Auth = fetchRow({
@@ -27,7 +28,22 @@ async function getAllUser() {
   return menu;
 }
 
+async function isActive(id, data) {
+  const response = await updateRecord(
+    "user",
+    {
+      is_active: data.flag == 0 ? 1 : 0,
+      updated_by: data.updatedBy,
+    },
+    {
+      id_user: id,
+    },
+  );
+  return response;
+}
+
 export default {
   login,
   getAllUser,
+  isActive,
 };
