@@ -25,7 +25,7 @@ async function isActive(req, res) {
     const { id } = req.params;
     const data = req.body;
 
-    const respose = await UserService.isActive(id, data);
+    await UserService.isActive(id, data);
 
     res.status(200).json({
       success: true,
