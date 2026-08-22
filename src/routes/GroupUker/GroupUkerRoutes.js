@@ -5,8 +5,20 @@ import GroupUkerController from "../../controllers/GroupUker/GroupUkerController
 const router = express.Router();
 router.get("/", AuthMiddleware, GroupUkerController.getAllGroupUker);
 router.post("/addGroupUker", AuthMiddleware, GroupUkerController.addGroupUker);
-// router.get("/getMenuById/:id", AuthMiddleware, GroupUkerController.getMenuById);
-// router.patch("/updateMenu/:id", AuthMiddleware, GroupUkerController.updateMenu);
-// router.delete("/deleteMenu/:id", AuthMiddleware, GroupUkerController.deleteMenu);
+router.get(
+  "/getGroupUkerbyId/:id",
+  AuthMiddleware,
+  GroupUkerController.getGroupUkerbyId,
+);
+router.patch(
+  "/updatedGroupUker/:id",
+  AuthMiddleware,
+  GroupUkerController.updatedGroupUker,
+);
+router.delete(
+  "/deleteGroupUker/:id",
+  AuthMiddleware,
+  GroupUkerController.deleteGroupUker,
+);
 
 export default router;

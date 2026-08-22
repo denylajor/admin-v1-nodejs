@@ -7,7 +7,7 @@ import updateRecord from "../../helper/updateRecord.js";
 
 async function getParentMenu() {
   const parentMenu = await fetchRecord({
-    table: "v_MasterMenu",
+    table: "v_mastermenu",
     where: {
       url_menu: "#",
     },
@@ -18,7 +18,7 @@ async function getParentMenu() {
 
 async function getAllMenu() {
   const menu = await fetchRecord({
-    table: "v_MasterMenu",
+    table: "v_mastermenu",
     orderBy: "parent_id ASC, sort_order ASC",
   });
 
@@ -60,7 +60,7 @@ async function updateMenu(id, data) {
 
 async function getMenuById(id) {
   const getMenuById = await fetchRow({
-    table: "v_MasterMenu",
+    table: "v_mastermenu",
     where: {
       id_menu: id,
     },

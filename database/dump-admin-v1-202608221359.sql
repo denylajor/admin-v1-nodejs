@@ -24,7 +24,7 @@ DROP TABLE IF EXISTS `SequelizeMeta`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `SequelizeMeta` (
-  `name` varchar(255) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
   PRIMARY KEY (`name`),
   UNIQUE KEY `name` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
@@ -227,8 +227,8 @@ DROP TABLE IF EXISTS `master_unitkerja`;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `master_unitkerja` (
   `id_unitkerja` bigint NOT NULL AUTO_INCREMENT,
+  `id_groupuker` bigint NOT NULL DEFAULT '1',
   `nama_unitkerja` varchar(50) NOT NULL,
-  `group_unitkerja` varchar(50) NOT NULL,
   `kode_unitkerja` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
@@ -247,7 +247,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `master_unitkerja` WRITE;
 /*!40000 ALTER TABLE `master_unitkerja` DISABLE KEYS */;
 INSERT INTO `master_unitkerja` VALUES
-(1,'Kantor Pusat','Kantor Pusat','666',NULL,'Superadmin','2026-07-12 15:09:23',NULL);
+(1,1,'Kantor Pusat','666',NULL,'Superadmin','2026-07-12 15:09:23',NULL);
 /*!40000 ALTER TABLE `master_unitkerja` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -496,88 +496,6 @@ COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 
 --
--- Temporary table structure for view `v_MasterMenu`
---
-
-DROP TABLE IF EXISTS `v_MasterMenu`;
-/*!50001 DROP VIEW IF EXISTS `v_MasterMenu`*/;
-SET @saved_cs_client     = @@character_set_client;
-SET character_set_client = utf8mb4;
-/*!50001 CREATE VIEW `v_MasterMenu` AS SELECT
- NULL AS `id_menu`,
- NULL AS `nama_menu`,
- NULL AS `parent_id`,
- NULL AS `url_menu`,
- NULL AS `parent_menu`,
- NULL AS `sort_order`,
- NULL AS `show_menu`,
- NULL AS `created_at`,
- NULL AS `created_by`,
- NULL AS `update_at`,
- NULL AS `updated_by` */;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary table structure for view `v_MasterUser`
---
-
-DROP TABLE IF EXISTS `v_MasterUser`;
-/*!50001 DROP VIEW IF EXISTS `v_MasterUser`*/;
-SET @saved_cs_client     = @@character_set_client;
-SET character_set_client = utf8mb4;
-/*!50001 CREATE VIEW `v_MasterUser` AS SELECT
- NULL AS `id_user`,
- NULL AS `id_jabatan`,
- NULL AS `id_unitkerja`,
- NULL AS `nama_lengkap`,
- NULL AS `username`,
- NULL AS `pn`,
- NULL AS `password`,
- NULL AS `old_password`,
- NULL AS `nama_divisi`,
- NULL AS `nama_bagian`,
- NULL AS `nama_jabatan`,
- NULL AS `nama_unitkerja`,
- NULL AS `group_unitkerja`,
- NULL AS `kode_unitkerja`,
- NULL AS `is_active`,
- NULL AS `last_seen`,
- NULL AS `created_at`,
- NULL AS `created_by`,
- NULL AS `update_at`,
- NULL AS `updated_by` */;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary table structure for view `v_PermissionUser`
---
-
-DROP TABLE IF EXISTS `v_PermissionUser`;
-/*!50001 DROP VIEW IF EXISTS `v_PermissionUser`*/;
-SET @saved_cs_client     = @@character_set_client;
-SET character_set_client = utf8mb4;
-/*!50001 CREATE VIEW `v_PermissionUser` AS SELECT
- NULL AS `id_menu`,
- NULL AS `id_permission`,
- NULL AS `id_jabatan`,
- NULL AS `parentMenu`,
- NULL AS `nama_menu`,
- NULL AS `url_menu`,
- NULL AS `parent_id`,
- NULL AS `sort_order`,
- NULL AS `perm_view`,
- NULL AS `perm_insert`,
- NULL AS `perm_update`,
- NULL AS `perm_delete`,
- NULL AS `perm_approv`,
- NULL AS `show_menu`,
- NULL AS `created_at`,
- NULL AS `created_by`,
- NULL AS `update_at`,
- NULL AS `updated_by` */;
-SET character_set_client = @saved_cs_client;
-
---
 -- Temporary table structure for view `v_mastermenu`
 --
 
@@ -620,7 +538,7 @@ SET character_set_client = utf8mb4;
  NULL AS `nama_bagian`,
  NULL AS `nama_jabatan`,
  NULL AS `nama_unitkerja`,
- NULL AS `group_unitkerja`,
+ NULL AS `nama_groupuker`,
  NULL AS `kode_unitkerja`,
  NULL AS `is_active`,
  NULL AS `last_seen`,
@@ -664,60 +582,6 @@ SET character_set_client = @saved_cs_client;
 --
 
 --
--- Final view structure for view `v_MasterMenu`
---
-
-/*!50001 DROP VIEW IF EXISTS `v_MasterMenu`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_MasterMenu` AS select `a`.`id_menu` AS `id_menu`,`a`.`nama_menu` AS `nama_menu`,`a`.`parent_id` AS `parent_id`,`a`.`url_menu` AS `url_menu`,ifnull(`b`.`nama_menu`,'-') AS `parent_menu`,`a`.`sort_order` AS `sort_order`,`a`.`show_menu` AS `show_menu`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from (`menu` `a` left join `menu` `b` on((`a`.`parent_id` = `b`.`id_menu`))) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `v_MasterUser`
---
-
-/*!50001 DROP VIEW IF EXISTS `v_MasterUser`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_MasterUser` AS select `a`.`id_user` AS `id_user`,`a`.`id_jabatan` AS `id_jabatan`,`a`.`id_unitkerja` AS `id_unitkerja`,`f`.`nama_lengkap` AS `nama_lengkap`,`a`.`username` AS `username`,`a`.`pn` AS `pn`,`a`.`password` AS `password`,`a`.`old_password` AS `old_password`,`d`.`nama_divisi` AS `nama_divisi`,`c`.`nama_bagian` AS `nama_bagian`,`b`.`nama_jabatan` AS `nama_jabatan`,`e`.`nama_unitkerja` AS `nama_unitkerja`,`e`.`group_unitkerja` AS `group_unitkerja`,`e`.`kode_unitkerja` AS `kode_unitkerja`,`a`.`is_active` AS `is_active`,`a`.`last_seen` AS `last_seen`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from (((((`user` `a` join `master_jabatan` `b` on((`a`.`id_jabatan` = `b`.`id_jabatan`))) join `master_bagian` `c` on((`b`.`id_bagian` = `c`.`id_bagian`))) join `master_divisi` `d` on((`c`.`id_divisi` = `d`.`id_divisi`))) join `master_unitkerja` `e` on((`a`.`id_unitkerja` = `e`.`id_unitkerja`))) left join `user_profile` `f` on((`a`.`id_user` = `f`.`id_user`))) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `v_PermissionUser`
---
-
-/*!50001 DROP VIEW IF EXISTS `v_PermissionUser`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_PermissionUser` AS select `a`.`id_menu` AS `id_menu`,`b`.`id_permission` AS `id_permission`,`b`.`id_jabatan` AS `id_jabatan`,ifnull(`c`.`nama_menu`,'-') AS `parentMenu`,`a`.`nama_menu` AS `nama_menu`,`a`.`url_menu` AS `url_menu`,`a`.`parent_id` AS `parent_id`,`a`.`sort_order` AS `sort_order`,`b`.`perm_view` AS `perm_view`,`b`.`perm_insert` AS `perm_insert`,`b`.`perm_update` AS `perm_update`,`b`.`perm_delete` AS `perm_delete`,`b`.`perm_approv` AS `perm_approv`,`a`.`show_menu` AS `show_menu`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from ((`menu` `a` join `role_permission` `b` on((`a`.`id_menu` = `b`.`id_menu`))) left join `menu` `c` on((`a`.`parent_id` = `c`.`id_menu`))) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
 -- Final view structure for view `v_mastermenu`
 --
 
@@ -748,7 +612,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_masteruser` AS select `a`.`id_user` AS `id_user`,`a`.`id_jabatan` AS `id_jabatan`,`a`.`id_unitkerja` AS `id_unitkerja`,`f`.`nama_lengkap` AS `nama_lengkap`,`a`.`username` AS `username`,`a`.`pn` AS `pn`,`a`.`password` AS `password`,`a`.`old_password` AS `old_password`,`d`.`nama_divisi` AS `nama_divisi`,`c`.`nama_bagian` AS `nama_bagian`,`b`.`nama_jabatan` AS `nama_jabatan`,`e`.`nama_unitkerja` AS `nama_unitkerja`,`e`.`group_unitkerja` AS `group_unitkerja`,`e`.`kode_unitkerja` AS `kode_unitkerja`,`a`.`is_active` AS `is_active`,`a`.`last_seen` AS `last_seen`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from (((((`user` `a` join `master_jabatan` `b` on((`a`.`id_jabatan` = `b`.`id_jabatan`))) join `master_bagian` `c` on((`b`.`id_bagian` = `c`.`id_bagian`))) join `master_divisi` `d` on((`c`.`id_divisi` = `d`.`id_divisi`))) join `master_unitkerja` `e` on((`a`.`id_unitkerja` = `e`.`id_unitkerja`))) left join `user_profile` `f` on((`a`.`id_user` = `f`.`id_user`))) */;
+/*!50001 VIEW `v_masteruser` AS select `a`.`id_user` AS `id_user`,`a`.`id_jabatan` AS `id_jabatan`,`a`.`id_unitkerja` AS `id_unitkerja`,`f`.`nama_lengkap` AS `nama_lengkap`,`a`.`username` AS `username`,`a`.`pn` AS `pn`,`a`.`password` AS `password`,`a`.`old_password` AS `old_password`,`d`.`nama_divisi` AS `nama_divisi`,`c`.`nama_bagian` AS `nama_bagian`,`b`.`nama_jabatan` AS `nama_jabatan`,`e`.`nama_unitkerja` AS `nama_unitkerja`,`g`.`nama_groupuker` AS `nama_groupuker`,`e`.`kode_unitkerja` AS `kode_unitkerja`,`a`.`is_active` AS `is_active`,`a`.`last_seen` AS `last_seen`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from ((((((`user` `a` join `master_jabatan` `b` on((`a`.`id_jabatan` = `b`.`id_jabatan`))) join `master_bagian` `c` on((`b`.`id_bagian` = `c`.`id_bagian`))) join `master_divisi` `d` on((`c`.`id_divisi` = `d`.`id_divisi`))) join `master_unitkerja` `e` on((`a`.`id_unitkerja` = `e`.`id_unitkerja`))) left join `user_profile` `f` on((`a`.`id_user` = `f`.`id_user`))) join `master_groupuker` `g` on((`e`.`id_groupuker` = `g`.`id_groupuker`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -780,4 +644,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-08-21 21:42:53
+-- Dump completed on 2026-08-22 13:59:35

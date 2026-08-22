@@ -24,7 +24,43 @@ async function addGroupUker(data) {
   return addGroupUker;
 }
 
+async function getGroupUkerbyId(id) {
+  const getGroupUkerbyId = await fetchRow({
+    table: "master_groupuker",
+    where: {
+      id_groupuker: id,
+    },
+  });
+
+  return getGroupUkerbyId;
+}
+
+async function updatedGroupUker(id, data) {
+  const updatedGroupUker = await updateRecord(
+    "master_groupuker",
+    {
+      nama_groupuker: data.namaGroupUker,
+      updated_by: data.updateBy,
+    },
+    {
+      id_groupuker: id,
+    },
+  );
+
+  return updatedGroupUker;
+}
+
+async function deleteGroupUker(id) {
+  const deleteGroupUker = await deleteRecord("master_groupuker", {
+    id_groupuker: id,
+  });
+  return deleteGroupUker;
+}
+
 export default {
   getAllGroupUker,
   addGroupUker,
+  getGroupUkerbyId,
+  updatedGroupUker,
+  deleteGroupUker,
 };
