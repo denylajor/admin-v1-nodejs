@@ -7,7 +7,7 @@ import updateRecord from "../../helper/updateRecord.js";
 
 async function getUnitKerja() {
   const getUnitKerja = await fetchRecord({
-    table: "master_unitkerja",
+    table: "v_masterunitkerja",
     orderBy: "nama_unitkerja ASC",
   });
 
@@ -16,7 +16,7 @@ async function getUnitKerja() {
 
 async function UnitKerjaById(id) {
   const UnitKerjaById = await fetchRow({
-    table: "master_unitkerja",
+    table: "v_masterunitkerja",
     where: {
       id_unitkerja: id,
     },
@@ -28,7 +28,7 @@ async function UnitKerjaById(id) {
 async function AddUnitKerja(data) {
   const AddUnitKerja = await insertRecord("master_unitkerja", {
     nama_unitkerja: data.namaUker,
-    group_unitkerja: data.groupUker,
+    id_groupuker: data.groupUker,
     kode_unitkerja: data.kodeUker,
     created_by: data.createdBy,
     created_at: data.createdAt,
@@ -42,7 +42,7 @@ async function EditUnitKerja(id, data) {
     "master_unitkerja",
     {
       nama_unitkerja: data.namaUker,
-      group_unitkerja: data.groupUker,
+      id_groupuker: data.groupUker,
       kode_unitkerja: data.kodeUker,
       updated_by: data.updatedBy,
     },

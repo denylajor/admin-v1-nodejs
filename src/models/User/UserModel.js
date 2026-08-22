@@ -7,7 +7,7 @@ import updateRecord from "../../helper/updateRecord.js";
 
 async function login(username) {
   const Auth = fetchRow({
-    table: "v_MasterUser",
+    table: "v_masteruser",
     where: {
       username: username,
       is_active: 1,
@@ -19,9 +19,9 @@ async function login(username) {
 
 async function getAllUser() {
   const menu = await fetchRecord({
-    table: "v_MasterUser",
+    table: "v_masteruser",
     select:
-      "id_user,nama_lengkap,username,pn,nama_divisi,nama_bagian,nama_jabatan,nama_unitkerja,group_unitkerja,kode_unitkerja,is_active",
+      "id_user,nama_lengkap,username,pn,nama_divisi,nama_bagian,nama_jabatan,nama_unitkerja,nama_groupuker,kode_unitkerja,is_active",
     orderBy: "pn ASC",
   });
 
