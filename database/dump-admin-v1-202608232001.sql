@@ -129,11 +129,13 @@ DROP TABLE IF EXISTS `master_divisi`;
 CREATE TABLE `master_divisi` (
   `id_divisi` bigint NOT NULL AUTO_INCREMENT,
   `nama_divisi` varchar(50) NOT NULL,
+  `kode_divisi` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '-',
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
   `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`id_divisi`)
+  PRIMARY KEY (`id_divisi`),
+  UNIQUE KEY `master_divisi_unique` (`kode_divisi`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -145,7 +147,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `master_divisi` WRITE;
 /*!40000 ALTER TABLE `master_divisi` DISABLE KEYS */;
 INSERT INTO `master_divisi` VALUES
-(1,'Superadmin',NULL,'Superadmin','2026-07-12 15:04:22',NULL);
+(1,'Bussiness Peformance Support Group','BPS',NULL,'Superadmin','2026-07-12 15:04:22',NULL);
 /*!40000 ALTER TABLE `master_divisi` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -177,7 +179,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `master_groupuker` WRITE;
 /*!40000 ALTER TABLE `master_groupuker` DISABLE KEYS */;
 INSERT INTO `master_groupuker` VALUES
-(1,'Kantor Pusat','2026-08-21 14:30:13','Deni Lazor','2026-08-21 14:36:56',NULL),
+(1,'Kantor Pusat','2026-08-21 14:30:13','Deni Lazor','2026-08-21 14:36:56','Deni Lazor'),
 (2,'Konvensional','2026-08-21 14:42:04','Deni Lazor','2026-08-21 14:42:04',NULL),
 (3,'Kolaborasi','2026-08-21 14:42:11','Deni Lazor','2026-08-21 14:42:11',NULL);
 /*!40000 ALTER TABLE `master_groupuker` ENABLE KEYS */;
@@ -236,7 +238,7 @@ CREATE TABLE `master_unitkerja` (
   `updated_by` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   PRIMARY KEY (`id_unitkerja`),
   UNIQUE KEY `master_unitkerja_unique` (`kode_unitkerja`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -247,7 +249,8 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `master_unitkerja` WRITE;
 /*!40000 ALTER TABLE `master_unitkerja` DISABLE KEYS */;
 INSERT INTO `master_unitkerja` VALUES
-(1,1,'Kantor Pusat','666',NULL,'Superadmin','2026-07-12 15:09:23',NULL);
+(1,1,'Kantor Pusat','666',NULL,'Superadmin','2026-07-12 15:09:23',NULL),
+(6,2,'KC Cempaka Putih','01','2026-08-22 12:46:07','Deni Lazor','2026-08-22 12:46:07','Deni Lazor');
 /*!40000 ALTER TABLE `master_unitkerja` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -518,6 +521,26 @@ SET character_set_client = utf8mb4;
 SET character_set_client = @saved_cs_client;
 
 --
+-- Temporary table structure for view `v_masterunitkerja`
+--
+
+DROP TABLE IF EXISTS `v_masterunitkerja`;
+/*!50001 DROP VIEW IF EXISTS `v_masterunitkerja`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `v_masterunitkerja` AS SELECT
+ NULL AS `id_unitkerja`,
+ NULL AS `id_groupuker`,
+ NULL AS `nama_groupuker`,
+ NULL AS `nama_unitkerja`,
+ NULL AS `kode_unitkerja`,
+ NULL AS `created_at`,
+ NULL AS `created_by`,
+ NULL AS `update_at`,
+ NULL AS `updated_by` */;
+SET character_set_client = @saved_cs_client;
+
+--
 -- Temporary table structure for view `v_masteruser`
 --
 
@@ -600,6 +623,24 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = @saved_col_connection */;
 
 --
+-- Final view structure for view `v_masterunitkerja`
+--
+
+/*!50001 DROP VIEW IF EXISTS `v_masterunitkerja`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
+/*!50001 VIEW `v_masterunitkerja` AS select `a`.`id_unitkerja` AS `id_unitkerja`,`a`.`id_groupuker` AS `id_groupuker`,`b`.`nama_groupuker` AS `nama_groupuker`,`a`.`nama_unitkerja` AS `nama_unitkerja`,`a`.`kode_unitkerja` AS `kode_unitkerja`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`b`.`update_at` AS `update_at`,`b`.`updated_by` AS `updated_by` from (`master_unitkerja` `a` join `master_groupuker` `b` on((`a`.`id_groupuker` = `b`.`id_groupuker`))) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+
+--
 -- Final view structure for view `v_masteruser`
 --
 
@@ -644,4 +685,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-08-22 13:59:35
+-- Dump completed on 2026-08-23 20:01:02
