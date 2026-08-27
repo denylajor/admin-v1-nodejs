@@ -25,7 +25,44 @@ async function getDivisiById(id) {
   return getDivisiById;
 }
 
+async function createDivisi(data) {
+  const createDivisi = await insertRecord("master_divisi", {
+    nama_divisi: data.namaDivisi,
+    kode_divisi: data.kodeDivisi,
+    created_by: data.createdBy,
+    created_at: data.createdAt,
+  });
+
+  return createDivisi;
+}
+
+async function updateDivisi(id, data) {
+  const updateDivisi = await updateRecord(
+    "master_divisi",
+    {
+      nama_divisi: data.namaDivisi,
+      kode_divisi: data.kodeDivisi,
+      updated_by: data.updatedBy,
+    },
+    {
+      id_divisi: id,
+    },
+  );
+
+  return updateDivisi;
+}
+
+async function deleteDivisi(id) {
+  const deleteDivisi = await deleteRecord("master_divisi", {
+    id_divisi: id,
+  });
+  return deleteDivisi;
+}
+
 export default {
   getAllDivisi,
   getDivisiById,
+  createDivisi,
+  updateDivisi,
+  deleteDivisi,
 };

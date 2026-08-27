@@ -9,5 +9,16 @@ router.get(
   AuthMiddleware,
   DivisiController.getDivisiById,
 );
+router.post("/createDivisi", AuthMiddleware, DivisiController.createDivisi);
+router.patch(
+  "/updateDivisi/:id",
+  AuthMiddleware,
+  DivisiController.updateDivisi,
+);
+router.delete(
+  "/deleteDivisi/:id",
+  AuthMiddleware,
+  DivisiController.deleteDivisi,
+);
 
 export default router;
