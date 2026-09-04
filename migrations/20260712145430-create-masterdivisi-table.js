@@ -14,6 +14,12 @@ export default {
         allowNull: false,
       },
 
+      kode_divisi: {
+        type: Sequelize.STRING(10),
+        allowNull: false,
+        defaultValue: "-",
+      },
+
       created_at: {
         type: Sequelize.DATE,
       },

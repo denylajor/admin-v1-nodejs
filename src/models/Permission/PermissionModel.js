@@ -7,7 +7,7 @@ import updateRecord from "../../helper/updateRecord.js";
 
 async function getPermissionParentMenu(idJabatan) {
   const getPermissionParentMenu = await fetchRecord({
-    table: "v_PermissionUser",
+    table: "v_permissionuser",
     where: {
       id_jabatan: idJabatan,
       url_menu: "#",
@@ -21,7 +21,7 @@ async function getPermissionParentMenu(idJabatan) {
 
 async function getPermissionChildMenu(idMenu) {
   const getPermissionChildMenu = await fetchRecord({
-    table: "v_PermissionUser",
+    table: "v_permissionuser",
     where: {
       parent_id: idMenu,
       show_menu: 1,

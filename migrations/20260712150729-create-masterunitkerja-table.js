@@ -9,15 +9,15 @@ export default {
         primaryKey: true,
       },
 
-      nama_unitkerja: {
-        type: Sequelize.STRING(50),
-        allowNull: false,
-      },
-
-      group_unitkerja: {
+      id_groupuker: {
         type: Sequelize.BIGINT(5),
         allowNull: false,
         defaultValue: 1,
+      },
+
+      nama_unitkerja: {
+        type: Sequelize.STRING(50),
+        allowNull: false,
       },
 
       kode_unitkerja: {
