@@ -7,12 +7,16 @@ import UserRoutes from "./routes/User/UserRoute.js";
 import PermissionRoutes from "./routes/Permission/PermissionRoutes.js";
 import UnitKerjaRoutes from "./routes/UnitKerja/UnitKerjaRoutes.js";
 import DivisiRoutes from "./routes/Divisi/DivisiRoutes.js";
+import BagianRoutes from "./routes/Bagian/BagianRoutes.js";
 
 const app = express();
 
 app.use(
   cors({
-    origin: ["http://0.0.0.0:5174"],
+    origin: [
+      "http://192.168.20.69:5173",
+      // "http://0.0.0.0:5174",
+    ],
     credentials: true,
   }),
 );
@@ -29,6 +33,8 @@ app.use("/api/GroupUker", GroupUkerRoutes);
 app.use("/api/UnitKerja", UnitKerjaRoutes);
 //Divisi
 app.use("/api/Divisi", DivisiRoutes);
+//Bagian
+app.use("/api/Bagian", BagianRoutes);
 //MasterUser
 app.use("/api/MasterUser", UserRoutes);
 //Permission
