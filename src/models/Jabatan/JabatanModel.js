@@ -26,7 +26,6 @@ async function getJabatanById(id) {
 
 async function addJabatan(data) {
   const addJabatan = await insertRecord("master_jabatan", {
-    id_divisi: data.idDivisi,
     id_bagian: data.idBagian,
     nama_jabatan: data.namaJabatan,
     created_by: data.createdBy,
@@ -39,7 +38,6 @@ async function updateJabatan(id, data) {
   const updateJabatan = await updateRecord(
     "master_jabatan",
     {
-      id_divisi: data.idDivisi,
       id_bagian: data.idBagian,
       nama_jabatan: data.namaJabatan,
       updated_by: data.updatedBy,

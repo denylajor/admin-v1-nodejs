@@ -1,0 +1,2250 @@
+{
+  "info": {
+    "_postman_id": "c8cbed42-d660-495d-9c0c-16c98a32364c",
+    "name": "api-admin-v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "35963298",
+    "_collection_link": "https://go.postman.co/collection/35963298-c8cbed42-d660-495d-9c0c-16c98a32364c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Master Menu",
+      "item": [
+        {
+          "name": "getMenu",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/MasterMenu",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterMenu"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Response Failed",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/MasterMenu",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "MasterMenu"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://0.0.0.0:5173",
+                  "name": "Access-Control-Allow-Origin",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "109",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"6d-Nx+LF75vgR+rVTC9b3H6pFLg3RY\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 12 Jul 2026 08:15:40 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"responseCode\": 500,\n    \"responseMessage\": \"Internal Server Errorrows is not defined\",\n    \"data\": null\n}"
+            },
+            {
+              "name": "Response Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/MasterMenu",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "MasterMenu"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://0.0.0.0:5173",
+                  "name": "Access-Control-Allow-Origin",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "6800",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1a90-CJlyOS625Z0V3u+R4EnTDA5iYuc\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 12 Jul 2026 08:16:51 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"responseCode\": 200,\n    \"responseMessage\": \"Data user berhasil diambil\",\n    \"data\": [\n        {\n            \"id_menu\": 26,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 18,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 19,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 20,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 21,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 22,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 23,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 24,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 25,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 17,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 27,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 28,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 29,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 30,\n            \"nama_menu\": \"yyyy\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 31,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 32,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 33,\n            \"nama_menu\": \"xxxx\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 1,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 16,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 15,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 14,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 13,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 12,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 11,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 10,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 9,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 8,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 7,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 6,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 5,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 4,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 3,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 2,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "addMenu",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"namaMenu\": \"zzz\",\n    \"urlMenu\": \"xxx\",\n    \"parentMenu\": \"0\",\n    \"sortMenu\": \"1\",\n    \"showMenu\": \"1\",\n    \"createdBy\": \"superadmin\",\n    \"createdAt\": \"2026-07-12 16:57:35\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/MasterMenu/addMenu",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterMenu",
+                "addMenu"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Response Failed",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/MasterMenu",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "MasterMenu"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://0.0.0.0:5173",
+                  "name": "Access-Control-Allow-Origin",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "109",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"6d-Nx+LF75vgR+rVTC9b3H6pFLg3RY\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 12 Jul 2026 08:15:40 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"responseCode\": 500,\n    \"responseMessage\": \"Internal Server Errorrows is not defined\",\n    \"data\": null\n}"
+            },
+            {
+              "name": "Response Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/MasterMenu",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "MasterMenu"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://0.0.0.0:5173",
+                  "name": "Access-Control-Allow-Origin",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "6800",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1a90-CJlyOS625Z0V3u+R4EnTDA5iYuc\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 12 Jul 2026 08:16:51 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"responseCode\": 200,\n    \"responseMessage\": \"Data user berhasil diambil\",\n    \"data\": [\n        {\n            \"id_menu\": 26,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 18,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 19,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 20,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 21,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 22,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 23,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 24,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 25,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 17,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 27,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 28,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 29,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 30,\n            \"nama_menu\": \"yyyy\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 31,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 32,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 33,\n            \"nama_menu\": \"xxxx\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 1,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 16,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 15,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 14,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 13,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 12,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 11,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 10,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 9,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 8,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 7,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 6,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 5,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 4,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 3,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 2,\n            \"nama_menu\": \"Master Menu\",\n            \"url_menu\": \"#\",\n            \"parent_menu\": \"-\",\n            \"sort_order\": 1,\n            \"show_menu\": 1,\n            \"created_at\": null,\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-11T10:14:27.000Z\",\n            \"updated_by\": null\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "getMenuById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/MasterMenu/getMenuById/3",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterMenu",
+                "getMenuById",
+                "3"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Response Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/MasterMenu/getMenuById/3",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "MasterMenu",
+                    "getMenuById",
+                    "3"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://0.0.0.0:5173",
+                  "name": "Access-Control-Allow-Origin",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "306",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"132-ZfwOHBkUar6h7RuZhpDzgtNqTuA\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 12 Jul 2026 09:30:29 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"responseCode\": 200,\n    \"responseMessage\": \"Data Menu berhasil dihapus\",\n    \"data\": {\n        \"id_menu\": 3,\n        \"parent_id\": 0,\n        \"nama_menu\": \"Master Menu\",\n        \"url_menu\": \"#\",\n        \"parent_menu\": \"-\",\n        \"sort_order\": 1,\n        \"show_menu\": 1,\n        \"created_at\": null,\n        \"created_by\": \"Superadmin\",\n        \"update_at\": \"2026-07-11T10:14:27.000Z\",\n        \"updated_by\": null\n    }\n}"
+            },
+            {
+              "name": "Response Failed",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/MasterMenu/getMenuById/3",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "MasterMenu",
+                    "getMenuById",
+                    "3"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://0.0.0.0:5173",
+                  "name": "Access-Control-Allow-Origin",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "135",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"87-KY6GRonp+eD6XbfVQTyXbMAxl90\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 12 Jul 2026 09:30:52 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"responseCode\": 500,\n    \"responseMessage\": \"Internal Server Error Table 'admin-v1.v_MasterMenus' doesn't exist\",\n    \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "updateMenu",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"namaMenu\": \"zzz\",\n    \"urlMenu\": \"xxx\",\n    \"parentMenu\": \"0\",\n    \"sortMenu\": \"1\",\n    \"showMenu\": \"1\",\n    \"updatedBy\": \"superadmin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/MasterMenu/updateMenu/3",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterMenu",
+                "updateMenu",
+                "3"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Response Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/MasterMenu/getMenuById/3",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "MasterMenu",
+                    "getMenuById",
+                    "3"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://0.0.0.0:5173",
+                  "name": "Access-Control-Allow-Origin",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "306",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"132-ZfwOHBkUar6h7RuZhpDzgtNqTuA\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 12 Jul 2026 09:30:29 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"responseCode\": 200,\n    \"responseMessage\": \"Data Menu berhasil dihapus\",\n    \"data\": {\n        \"id_menu\": 3,\n        \"parent_id\": 0,\n        \"nama_menu\": \"Master Menu\",\n        \"url_menu\": \"#\",\n        \"parent_menu\": \"-\",\n        \"sort_order\": 1,\n        \"show_menu\": 1,\n        \"created_at\": null,\n        \"created_by\": \"Superadmin\",\n        \"update_at\": \"2026-07-11T10:14:27.000Z\",\n        \"updated_by\": null\n    }\n}"
+            },
+            {
+              "name": "Response Failed",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/MasterMenu/getMenuById/3",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "MasterMenu",
+                    "getMenuById",
+                    "3"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://0.0.0.0:5173",
+                  "name": "Access-Control-Allow-Origin",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "135",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"87-KY6GRonp+eD6XbfVQTyXbMAxl90\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 12 Jul 2026 09:30:52 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"responseCode\": 500,\n    \"responseMessage\": \"Internal Server Error Table 'admin-v1.v_MasterMenus' doesn't exist\",\n    \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "deleteMenu",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/MasterMenu/deleteMenu/4",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterMenu",
+                "deleteMenu",
+                "4"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Response Success",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/MasterMenu/deleteMenu/4",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "MasterMenu",
+                    "deleteMenu",
+                    "4"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://0.0.0.0:5173",
+                  "name": "Access-Control-Allow-Origin",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "82",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"52-Km92zuNKaNeG7gofTbyC55DIoLM\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 12 Jul 2026 08:49:46 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"responseCode\": 200,\n    \"responseMessage\": \"Data Menu berhasil dihapus\"\n}"
+            },
+            {
+              "name": "Response Failed",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/MasterMenu/deleteMenu/4",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "MasterMenu",
+                    "deleteMenu",
+                    "4"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://0.0.0.0:5173",
+                  "name": "Access-Control-Allow-Origin",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "115",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"73-QYTNcmwW8QeWqCdgvVF2JxuiYkk\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 12 Jul 2026 08:50:59 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"responseCode\": 500,\n    \"responseMessage\": \"Internal Server Error Table 'admin-v1.menus' doesn't exist\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "getParentMenu",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/MasterMenu/getParentMenu",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterMenu",
+                "getParentMenu"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PermissionMenu",
+      "item": [
+        {
+          "name": "PermissionMenu",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Permission/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Permission",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Response Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://192.168.1.8:3000/api/Permission/1",
+                  "protocol": "http",
+                  "host": [
+                    "192",
+                    "168",
+                    "1",
+                    "8"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "Permission",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "name": "X-Powered-By",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "name": "Vary",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "name": "Access-Control-Allow-Credentials",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "name": "Content-Type",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1103",
+                  "name": "Content-Length",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"44f-0u3xfzGWtj05NWoOeAtKdsTkD6E\"",
+                  "name": "ETag",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 19 Jul 2026 12:41:24 GMT",
+                  "name": "Date",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "name": "Connection",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "name": "Keep-Alive",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"responseCode\": 200,\n    \"responseMessage\": \"Data Parent Menu berhasil didapatkan\",\n    \"data\": [\n        {\n            \"id_menu\": 1,\n            \"id_permission\": 1,\n            \"id_jabatan\": 1,\n            \"nama_menu\": \"Master Data\",\n            \"url_menu\": \"#\",\n            \"parent_id\": 0,\n            \"sort_order\": 1,\n            \"perm_view\": 1,\n            \"perm_insert\": 1,\n            \"perm_update\": 1,\n            \"perm_delete\": 1,\n            \"perm_approv\": 1,\n            \"show_menu\": 1,\n            \"created_at\": \"2026-07-12T17:07:38.000Z\",\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-12T10:07:38.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 3,\n            \"id_permission\": 3,\n            \"id_jabatan\": 1,\n            \"nama_menu\": \"Master User\",\n            \"url_menu\": \"#\",\n            \"parent_id\": 0,\n            \"sort_order\": 2,\n            \"perm_view\": 1,\n            \"perm_insert\": 1,\n            \"perm_update\": 1,\n            \"perm_delete\": 1,\n            \"perm_approv\": 1,\n            \"show_menu\": 1,\n            \"created_at\": \"2026-07-12T17:43:42.000Z\",\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-12T10:43:42.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 4,\n            \"id_permission\": 4,\n            \"id_jabatan\": 1,\n            \"nama_menu\": \"Master Unit Kerja\",\n            \"url_menu\": \"#\",\n            \"parent_id\": 0,\n            \"sort_order\": 2,\n            \"perm_view\": 1,\n            \"perm_insert\": 1,\n            \"perm_update\": 1,\n            \"perm_delete\": 1,\n            \"perm_approv\": 1,\n            \"show_menu\": 1,\n            \"created_at\": \"2026-07-12T21:14:50.000Z\",\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-12T14:14:50.000Z\",\n            \"updated_by\": null\n        }\n    ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Master User",
+      "item": [
+        {
+          "name": "getAllUser",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/MasterUser",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "IsActiveUser",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"flag\": 0,\r\n    \"updatedBy\": \"superadmin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/MasterUser/isActive/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterUser",
+                "isActive",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AuthLogin",
+      "item": [
+        {
+          "name": "AuthLogin",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"superadmin\",\n    \"password\": \"K@beld4t4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/Auth/Login",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Auth",
+                "Login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Master UnitKerja",
+      "item": [
+        {
+          "name": "getUnitKerja",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/UnitKerja",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "UnitKerja"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AddUnitKerja",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"namaUker\": \"xxx\",\r\n    \"groupUker\": \"Kantor Pusat\",\r\n    \"kodeUker\": \"666\",\r\n    \"createdBy\": \"SAUL\",\r\n    \"createdAt\": \"2026-07-20 07:23:17\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/UnitKerja/AddUnitKerja",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "UnitKerja",
+                "AddUnitKerja"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EditUnitKerja",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"namaUker\": \"xxx\",\r\n    \"groupUker\": \"Kantor Pusat\",\r\n    \"kodeUker\": \"666\",\r\n    \"updatedBy\": \"SAUL\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/UnitKerja/EditUnitKerja/3",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "UnitKerja",
+                "EditUnitKerja",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UnitKerjaById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/UnitKerja/UnitKerjaById/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "UnitKerja",
+                "UnitKerjaById",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteUnitKerja",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/UnitKerja/DeleteUnitKerja/4",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "UnitKerja",
+                "DeleteUnitKerja",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Master GroupUker",
+      "item": [
+        {
+          "name": "getAllGroupUker",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/GroupUker",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "GroupUker"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addGroupUker",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"namaGroupUker\": \"Kantor Pusat\",\n    \"createdAt\": \"2026-08-21 14:30:13\",\n    \"createdBy\": \"Deni Lazor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/GroupUker/addGroupUker",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "GroupUker",
+                "addGroupUker"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getGroupUkerbyId",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/GroupUker/getGroupUkerbyId/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "GroupUker",
+                "getGroupUkerbyId",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updatedGroupUker",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"namaGroupUker\": \"Kantor Pusat\",\n    \"updateBy\": \"Deni Lazor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/GroupUker/updatedGroupUker/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "GroupUker",
+                "updatedGroupUker",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteGroupUker",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/GroupUker/deleteGroupUker/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "GroupUker",
+                "deleteGroupUker",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Master Divisi",
+      "item": [
+        {
+          "name": "getAllDivisi",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Divisi",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Divisi"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getDivisiById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Divisi/getDivisiById/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Divisi",
+                "getDivisiById",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "createDivisi",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"namaDivisi\": \"asd\",\r\n    \"kodeDivisi\": \"asdas\",\r\n    \"createdBy\": \"Deni Lazor\",\r\n    \"createdAt\": \"2026-08-27 07:40:41\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/Divisi/createDivisi",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Divisi",
+                "createDivisi"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateDivisi",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"namaDivisi\": \"asd\",\r\n    \"kodeDivisi\": \"asdas\",\r\n    \"updatedBy\": \"Deni Lazor\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/Divisi/updateDivisi/2",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Divisi",
+                "updateDivisi",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteDivisi",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Divisi/deleteDivisi/2",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Divisi",
+                "deleteDivisi",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Master Bagian",
+      "item": [
+        {
+          "name": "getAllMasterBagian",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Bagian",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Bagian"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getBagianById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Bagian/getBagianById/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Bagian",
+                "getBagianById",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addBagian",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idDivisi\": 1,\n  \"namaBagian\": \"csacasc\",\n  \"createdBy\": \"Deni Lazor\",\n  \"createdAt\": \"2026-09-04 08:32:04\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/Bagian/addBagian",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Bagian",
+                "addBagian"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateBagian",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idDivisi\": 1,\n  \"namaBagian\": \"csacasc\",\n  \"updatedBy\": \"Deni Lazor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/Bagian/updateBagian/2",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Bagian",
+                "updateBagian",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteBagian",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "undefined",
+                  "type": "any"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Bagian/deleteBagian/2",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Bagian",
+                "deleteBagian",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Master Jabatan",
+      "item": [
+        {
+          "name": "getAllMasterJabatan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Jabatan",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Jabatan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getJabatanById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Jabatan/getJabatanById/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Jabatan",
+                "getJabatanById",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addJabatan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6IlN1cGVyYWRtaW4iLCJkaXZpc2kiOiJCdXNzaW5lc3MgUGVmb3JtYW5jZSBTdXBwb3J0IEdyb3VwIiwiYmFnaWFuIjoiSVQgTWFuYWdlbWVudCIsImlhdCI6MTc4OTA1MTAyOCwiZXhwIjoxNzg5MDYxODI4fQ.OZCFVvo-OpjED0thbNLrtr7tZCS01ZNbLJDBXykf_nw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"idBagian\": 1,\n    \"namaJabatan\": \"Associate Engineer\",\n    \"createdBy\": \"Deni Lazor\",\n    \"createdAt\": \"2026-09-10 14:27:22\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/Jabatan/addJabatan",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Jabatan",
+                "addJabatan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteJabatan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6IlN1cGVyYWRtaW4iLCJkaXZpc2kiOiJCdXNzaW5lc3MgUGVmb3JtYW5jZSBTdXBwb3J0IEdyb3VwIiwiYmFnaWFuIjoiSVQgTWFuYWdlbWVudCIsImlhdCI6MTc4OTA1MTAyOCwiZXhwIjoxNzg5MDYxODI4fQ.OZCFVvo-OpjED0thbNLrtr7tZCS01ZNbLJDBXykf_nw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Jabatan/deleteJabatan/2",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Jabatan",
+                "deleteJabatan",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateJabatan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"idBagian\": 1,\n    \"namaJabatan\": \"Associate Engineer\",\n    \"updatedBy\": \"Deni Lazor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/Jabatan/updateJabatan/4",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Jabatan",
+                "updateJabatan",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "local",
+      "value": ""
+    }
+  ]
+}
