@@ -17,6 +17,17 @@ async function login(username) {
   return Auth;
 }
 
+async function getMasterUserById(id) {
+  return await fetchRow({
+    table: "v_masteruser",
+    select:
+      "id_user,id_jabatan,id_unitkerja,nama_lengkap,username,pn,no_telp,email,jenis_kelamin,alamat,nama_divisi,nama_bagian,nama_jabatan,nama_unitkerja,nama_groupuker",
+    where: {
+      id_user: id,
+    },
+  });
+}
+
 async function getAllUser() {
   const menu = await fetchRecord({
     table: "v_masteruser",
@@ -26,6 +37,23 @@ async function getAllUser() {
   });
 
   return menu;
+}
+
+async function updateMasterUser(id, data) {
+  return data;
+
+  // const updateMasterUser = await updateRecord(
+  //   "user",
+  //   {
+  //     id_jabatan: data.idDivisi,
+  //     nama_bagian: data.namaBagian,
+  //     updated_by: data.updatedBy,
+  //   },
+  //   {
+  //     id_bagian: id,
+  //   },
+  // );
+  // return updateMasterUser;
 }
 
 async function isActive(id, data) {
@@ -45,5 +73,7 @@ async function isActive(id, data) {
 export default {
   login,
   getAllUser,
+  getMasterUserById,
+  updateMasterUser,
   isActive,
 };

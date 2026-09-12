@@ -204,7 +204,7 @@ CREATE TABLE `master_jabatan` (
   `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_jabatan`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -215,7 +215,9 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `master_jabatan` WRITE;
 /*!40000 ALTER TABLE `master_jabatan` DISABLE KEYS */;
 INSERT INTO `master_jabatan` VALUES
-(1,1,'Superadmin',NULL,'Superadmin','2026-07-12 15:04:53',NULL);
+(1,1,'Junior Programmer',NULL,'Superadmin','2026-07-12 15:04:53','Deni Lazor'),
+(4,1,'Associate Engineer','2026-09-10 14:48:03','Deni Lazor','2026-09-10 14:48:03','Deni Lazor'),
+(5,1,'Associate Programmer','2026-09-10 14:48:18','Deni Lazor','2026-09-10 14:48:18',NULL);
 /*!40000 ALTER TABLE `master_jabatan` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -762,4 +764,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-09-10 17:33:46
+-- Dump completed on 2026-09-10 22:10:46

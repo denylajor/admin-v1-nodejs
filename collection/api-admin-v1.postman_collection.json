@@ -1377,6 +1377,75 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "getMasterUserById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/MasterUser/getMasterUserById/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterUser",
+                "getMasterUserById",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateMasterUser",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"idJabatan\": 1,\n    \"username\": \"superadmin\",\n    \"password\": \"\",\n    \"namaLengkap\": \"Deni Lazor\",\n    \"pn\": \"9999\",\n    \"noTelp\": \"08123456789\",\n    \"email\": \"denylazor11@gmail.com\",\n    \"idUnitKerja\": 1,\n    \"jenisKelamin\": \"Laki - Laki\",\n    \"updatedBy\": \"Deni Lazor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/MasterUser/updateMasterUser/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterUser",
+                "updateMasterUser",
+                "1"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },

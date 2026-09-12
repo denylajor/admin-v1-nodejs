@@ -600,6 +600,10 @@ SET character_set_client = utf8mb4;
  NULL AS `pn`,
  NULL AS `password`,
  NULL AS `old_password`,
+ NULL AS `email`,
+ NULL AS `no_telp`,
+ NULL AS `jenis_kelamin`,
+ NULL AS `alamat`,
  NULL AS `nama_divisi`,
  NULL AS `nama_bagian`,
  NULL AS `nama_jabatan`,
@@ -732,7 +736,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_masteruser` AS select `a`.`id_user` AS `id_user`,`a`.`id_jabatan` AS `id_jabatan`,`a`.`id_unitkerja` AS `id_unitkerja`,`f`.`nama_lengkap` AS `nama_lengkap`,`a`.`username` AS `username`,`a`.`pn` AS `pn`,`a`.`password` AS `password`,`a`.`old_password` AS `old_password`,`d`.`nama_divisi` AS `nama_divisi`,`c`.`nama_bagian` AS `nama_bagian`,`b`.`nama_jabatan` AS `nama_jabatan`,`e`.`nama_unitkerja` AS `nama_unitkerja`,`g`.`nama_groupuker` AS `nama_groupuker`,`e`.`kode_unitkerja` AS `kode_unitkerja`,`a`.`is_active` AS `is_active`,`a`.`last_seen` AS `last_seen`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from ((((((`user` `a` join `master_jabatan` `b` on((`a`.`id_jabatan` = `b`.`id_jabatan`))) join `master_bagian` `c` on((`b`.`id_bagian` = `c`.`id_bagian`))) join `master_divisi` `d` on((`c`.`id_divisi` = `d`.`id_divisi`))) join `master_unitkerja` `e` on((`a`.`id_unitkerja` = `e`.`id_unitkerja`))) left join `user_profile` `f` on((`a`.`id_user` = `f`.`id_user`))) join `master_groupuker` `g` on((`e`.`id_groupuker` = `g`.`id_groupuker`))) */;
+/*!50001 VIEW `v_masteruser` AS select `a`.`id_user` AS `id_user`,`a`.`id_jabatan` AS `id_jabatan`,`a`.`id_unitkerja` AS `id_unitkerja`,`f`.`nama_lengkap` AS `nama_lengkap`,`a`.`username` AS `username`,`a`.`pn` AS `pn`,`a`.`password` AS `password`,`a`.`old_password` AS `old_password`,`f`.`email` AS `email`,`f`.`no_telp` AS `no_telp`,`f`.`jenis_kelamin` AS `jenis_kelamin`,`f`.`alamat` AS `alamat`,`d`.`nama_divisi` AS `nama_divisi`,`c`.`nama_bagian` AS `nama_bagian`,`b`.`nama_jabatan` AS `nama_jabatan`,`e`.`nama_unitkerja` AS `nama_unitkerja`,`g`.`nama_groupuker` AS `nama_groupuker`,`e`.`kode_unitkerja` AS `kode_unitkerja`,`a`.`is_active` AS `is_active`,`a`.`last_seen` AS `last_seen`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from ((((((`user` `a` join `master_jabatan` `b` on((`a`.`id_jabatan` = `b`.`id_jabatan`))) join `master_bagian` `c` on((`b`.`id_bagian` = `c`.`id_bagian`))) join `master_divisi` `d` on((`c`.`id_divisi` = `d`.`id_divisi`))) join `master_unitkerja` `e` on((`a`.`id_unitkerja` = `e`.`id_unitkerja`))) left join `user_profile` `f` on((`a`.`id_user` = `f`.`id_user`))) join `master_groupuker` `g` on((`e`.`id_groupuker` = `g`.`id_groupuker`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -764,4 +768,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-09-10 22:10:46
+-- Dump completed on 2026-09-13  2:04:15
