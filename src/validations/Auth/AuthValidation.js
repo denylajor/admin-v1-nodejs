@@ -6,5 +6,5 @@ export const authSchema = z.object({
     .min(3, "Username minimal 3 karakter")
     .max(20, "Username maksimal 20 karakter"),
 
-  password: z.string().min(8, "Password minimal 8 karakter"),
+  password: z.string().min(6, "Password minimal 8 karakter"),
 });

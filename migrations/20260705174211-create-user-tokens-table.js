@@ -22,6 +22,10 @@ export default {
         type: Sequelize.TEXT,
       },
 
+      device: {
+        type: Sequelize.TEXT,
+      },
+
       expired_at: Sequelize.DATE,
 
       created_at: {

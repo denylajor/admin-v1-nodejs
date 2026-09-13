@@ -1,6 +1,6 @@
 import db from "../config/database.js";
 
-export default async function deleteRecord(table, where) {
+export default async function deleteRecord(table, where, executor = db) {
   const values = [];
 
   const conditions = Object.keys(where)
@@ -15,7 +15,7 @@ export default async function deleteRecord(table, where) {
         WHERE ${conditions}
     `;
 
-  const [result] = await db.query(sql, values);
+  const [result] = await executor.query(sql, values);
 
   return result;
 }
