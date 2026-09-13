@@ -4,7 +4,7 @@ import AuthMiddleware from "../../middlewares/AuthMiddleware.js";
 
 const router = express.Router();
 router.get("/", AuthMiddleware, UserController.getAllUser);
-// router.post("/addMenu", UserController.addMenu);
+router.post("/addMasterUser", UserController.addMasterUser);
 router.patch(
   "/updateMasterUser/:id",
   AuthMiddleware,
@@ -15,7 +15,12 @@ router.get(
   AuthMiddleware,
   UserController.getMasterUserById,
 );
+router.get(
+  "/cekUsername/:username",
+  AuthMiddleware,
+  UserController.cekUsername,
+);
 router.patch("/isActive/:id", AuthMiddleware, UserController.isActive);
-// router.delete("/deleteMenu/:id", UserController.deleteMenu);
+router.delete("/deleteUser/:id", AuthMiddleware, UserController.deleteUser);
 
 export default router;

@@ -1425,7 +1425,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"idJabatan\": 1,\n    \"username\": \"superadmin\",\n    \"password\": \"\",\n    \"namaLengkap\": \"Deni Lazor\",\n    \"pn\": \"9999\",\n    \"noTelp\": \"08123456789\",\n    \"email\": \"denylazor11@gmail.com\",\n    \"idUnitKerja\": 1,\n    \"jenisKelamin\": \"Laki - Laki\",\n    \"updatedBy\": \"Deni Lazor\"\n}",
+              "raw": "{\n    \"idJabatan\": 1,\n    \"username\": \"superadmin\",\n    \"password\": \"K@beld4t4\",\n    \"namaLengkap\": \"Deni Lazor\",\n    \"pn\": \"9999\",\n    \"noTelp\": \"08123456789\",\n    \"email\": \"denylazor11@gmail.com\",\n    \"idUnitKerja\": 1,\n    \"jenisKelamin\": \"L\",\n    \"alamat\": \"Madrid, Spanyol\",\n    \"updatedBy\": \"Deni Lazor\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1442,6 +1442,94 @@
                 "MasterUser",
                 "updateMasterUser",
                 "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addMasterUser",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"idJabatan\": 1,\n    \"username\": \"saulpaulus\",\n    \"password\": \"12346\",\n    \"namaLengkap\": \"Saul Paulus\",\n    \"pn\": \"000666\",\n    \"noTelp\": \"08123456789\",\n    \"email\": \"saul@gmail.com\",\n    \"idUnitKerja\": 1,\n    \"jenisKelamin\": \"L\",\n    \"alamat\": \"Ambon\",\n    \"createdBy\": \"Deni Lazor\",\n    \"createdAt\": \"2026-09-13 13:55:41\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/MasterUser/addMasterUser",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterUser",
+                "addMasterUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cekUsername",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/MasterUser/cekUsername/superadmin",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterUser",
+                "cekUsername",
+                "superadmin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteUser",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/MasterUser/deleteUser/9",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "MasterUser",
+                "deleteUser",
+                "9"
               ]
             }
           },

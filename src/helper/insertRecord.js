@@ -1,6 +1,6 @@
 import db from "../config/database.js";
 
-export default async function insertRecord(table, data) {
+export default async function insertRecord(table, data, executor = db) {
   const fields = Object.keys(data);
   const values = Object.values(data);
 
@@ -13,7 +13,7 @@ export default async function insertRecord(table, data) {
         (${placeholders})
     `;
 
-  const [result] = await db.query(sql, values);
+  const [result] = await executor.query(sql, values);
 
   return result;
 }

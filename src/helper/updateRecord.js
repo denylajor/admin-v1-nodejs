@@ -1,6 +1,6 @@
 import db from "../config/database.js";
 
-export default async function updateRecord(table, data, where) {
+export default async function updateRecord(table, data, where, executor = db) {
   const set = [];
   const values = [];
 
@@ -22,7 +22,7 @@ export default async function updateRecord(table, data, where) {
         WHERE ${conditions.join(" AND ")}
     `;
 
-  const [result] = await db.query(sql, values);
+  const [result] = await executor.query(sql, values);
 
   return result;
 }

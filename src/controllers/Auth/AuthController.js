@@ -1,10 +1,8 @@
-import { response } from "express";
 import AuthService from "../../services/Auth/AuthService.js";
 
 async function login(req, res) {
   try {
     const { username, password } = req.body;
-
     const result = await AuthService.login(username, password);
 
     res.json({
