@@ -1193,14 +1193,15 @@
       "name": "PermissionMenu",
       "item": [
         {
-          "name": "PermissionMenu",
+          "name": "PermissionMenuByIdJabatan",
           "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
-                  "key": "undefined",
-                  "type": "any"
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6Ikp1bmlvciBQcm9ncmFtbWVyIiwiZGl2aXNpIjoiQnVzc2luZXNzIFBlZm9ybWFuY2UgU3VwcG9ydCBHcm91cCIsImJhZ2lhbiI6IklUIE1hbmFnZW1lbnQiLCJpYXQiOjE3ODkzNzU0MTUsImV4cCI6MTc4OTM4NjIxNX0._sGu3yXqiXdDYegaTPOcWyKYmO6cNq-k0H8a39Jp4C0",
+                  "type": "string"
                 }
               ]
             },
@@ -1313,6 +1314,66 @@
               "body": "{\n    \"success\": true,\n    \"responseCode\": 200,\n    \"responseMessage\": \"Data Parent Menu berhasil didapatkan\",\n    \"data\": [\n        {\n            \"id_menu\": 1,\n            \"id_permission\": 1,\n            \"id_jabatan\": 1,\n            \"nama_menu\": \"Master Data\",\n            \"url_menu\": \"#\",\n            \"parent_id\": 0,\n            \"sort_order\": 1,\n            \"perm_view\": 1,\n            \"perm_insert\": 1,\n            \"perm_update\": 1,\n            \"perm_delete\": 1,\n            \"perm_approv\": 1,\n            \"show_menu\": 1,\n            \"created_at\": \"2026-07-12T17:07:38.000Z\",\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-12T10:07:38.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 3,\n            \"id_permission\": 3,\n            \"id_jabatan\": 1,\n            \"nama_menu\": \"Master User\",\n            \"url_menu\": \"#\",\n            \"parent_id\": 0,\n            \"sort_order\": 2,\n            \"perm_view\": 1,\n            \"perm_insert\": 1,\n            \"perm_update\": 1,\n            \"perm_delete\": 1,\n            \"perm_approv\": 1,\n            \"show_menu\": 1,\n            \"created_at\": \"2026-07-12T17:43:42.000Z\",\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-12T10:43:42.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 4,\n            \"id_permission\": 4,\n            \"id_jabatan\": 1,\n            \"nama_menu\": \"Master Unit Kerja\",\n            \"url_menu\": \"#\",\n            \"parent_id\": 0,\n            \"sort_order\": 2,\n            \"perm_view\": 1,\n            \"perm_insert\": 1,\n            \"perm_update\": 1,\n            \"perm_delete\": 1,\n            \"perm_approv\": 1,\n            \"show_menu\": 1,\n            \"created_at\": \"2026-07-12T21:14:50.000Z\",\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-12T14:14:50.000Z\",\n            \"updated_by\": null\n        }\n    ]\n}"
             }
           ]
+        },
+        {
+          "name": "getAllPermissionParentMenu",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6Ikp1bmlvciBQcm9ncmFtbWVyIiwiZGl2aXNpIjoiQnVzc2luZXNzIFBlZm9ybWFuY2UgU3VwcG9ydCBHcm91cCIsImJhZ2lhbiI6IklUIE1hbmFnZW1lbnQiLCJpYXQiOjE3ODkzOTE3MjksImV4cCI6MTc4OTQwMjUyOX0.5Dmf3G6fpbmSJ2xJxArmmoQHSRIztPIShfpOTZ9Z3j8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Permission/PermissionUserSetting/getAllPermissionMenu",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Permission",
+                "PermissionUserSetting",
+                "getAllPermissionMenu"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllMenuByUser",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6Ikp1bmlvciBQcm9ncmFtbWVyIiwiZGl2aXNpIjoiQnVzc2luZXNzIFBlZm9ybWFuY2UgU3VwcG9ydCBHcm91cCIsImJhZ2lhbiI6IklUIE1hbmFnZW1lbnQiLCJpYXQiOjE3ODkzOTE3MjksImV4cCI6MTc4OTQwMjUyOX0.5Dmf3G6fpbmSJ2xJxArmmoQHSRIztPIShfpOTZ9Z3j8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local}}/api/Permission/getAllMenuByUser/1",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Permission",
+                "getAllMenuByUser",
+                "1"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },

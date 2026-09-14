@@ -5,6 +5,16 @@ import fetchRow from "../../helper/fetchRow.js";
 import insertRecord from "../../helper/insertRecord.js";
 import updateRecord from "../../helper/updateRecord.js";
 
+async function getAllMenuByUser(idJabatan) {
+  return await fetchRecord({
+    table: "v_permissionuser",
+    where: {
+      id_jabatan: idJabatan,
+    },
+    orderBy: "sort_order ASC",
+  });
+}
+
 async function getPermissionParentMenu(idJabatan) {
   const getPermissionParentMenu = await fetchRecord({
     table: "v_permissionuser",
@@ -17,6 +27,17 @@ async function getPermissionParentMenu(idJabatan) {
   });
 
   return getPermissionParentMenu;
+}
+
+async function PermissionUserSetting() {
+  return await fetchRecord({
+    table: "v_permissionuser",
+    where: {
+      url_menu: "#",
+      show_menu: 1,
+    },
+    orderBy: "sort_order ASC",
+  });
 }
 
 async function getPermissionChildMenu(idMenu) {
@@ -33,6 +54,8 @@ async function getPermissionChildMenu(idMenu) {
 }
 
 export default {
+  getAllMenuByUser,
   getPermissionParentMenu,
   getPermissionChildMenu,
+  PermissionUserSetting,
 };

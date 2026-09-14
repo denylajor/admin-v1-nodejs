@@ -412,8 +412,9 @@ CREATE TABLE `user` (
   `created_by` varchar(255) NOT NULL,
   `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`id_user`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`id_user`),
+  UNIQUE KEY `user_username_IDX` (`username`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -424,7 +425,8 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
 INSERT INTO `user` VALUES
-(1,1,1,'superadmin','9999','$2b$15$7t7v0l8FaLm3gf6d6NCAyOYbA1/RuYsUQvI0Gw4GovtrM4uidTzEi',NULL,NULL,1,NULL,'superadmin','2026-07-12 15:15:31','Deni Lazor');
+(1,1,1,'superadmin','999999','$2b$10$LSwgadr1AGgDBa7YSVa8TOmqicy/i3xYQmegA3Dz3KcQTAY7/8TB2',NULL,NULL,1,NULL,'superadmin','2026-07-12 15:15:31','Deni Lazor'),
+(11,1,1,'saulpaulus','000666','$2b$10$gvMLwXsxs5v2dIrX4MolaOT517D8aRhAWFHdDKO5l9vZPm05/cKQS',NULL,NULL,1,'2026-09-13 15:14:36','Deni Lazor','2026-09-13 15:14:36','Deni Lazor');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -449,8 +451,9 @@ CREATE TABLE `user_profile` (
   `created_by` varchar(255) NOT NULL,
   `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`id_profile`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`id_profile`),
+  UNIQUE KEY `user_profile_id_user_IDX` (`id_user`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -461,7 +464,8 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `user_profile` WRITE;
 /*!40000 ALTER TABLE `user_profile` DISABLE KEYS */;
 INSERT INTO `user_profile` VALUES
-(1,'1','Deni Lazor','08123456789','denylazor11@gmail.com','L','Madrid, Spanyol',NULL,'Superandmin','2026-07-12 16:43:25',NULL);
+(1,'1','Deni Lazor','08123456789','denylazor11@gmail.com','L','Madrid, Spanyol',NULL,'Superandmin','2026-07-12 16:43:25',NULL),
+(5,'11','Saul Paulus','08123456789','saul@gmal.com','L','Ambon','2026-09-13 15:14:36','Deni Lazor','2026-09-13 15:14:36',NULL);
 /*!40000 ALTER TABLE `user_profile` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -477,7 +481,9 @@ DROP TABLE IF EXISTS `users_tokens`;
 CREATE TABLE `users_tokens` (
   `id_token` bigint NOT NULL AUTO_INCREMENT,
   `user_id` bigint DEFAULT NULL,
-  `refresh_token` text,
+  `token` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
+  `refresh_token` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
+  `device` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `expired_at` datetime DEFAULT NULL,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `created_by` varchar(255) NOT NULL,
@@ -486,7 +492,7 @@ CREATE TABLE `users_tokens` (
   PRIMARY KEY (`id_token`),
   KEY `user_id` (`user_id`),
   CONSTRAINT `users_tokens_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id_user`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -496,6 +502,11 @@ CREATE TABLE `users_tokens` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `users_tokens` WRITE;
 /*!40000 ALTER TABLE `users_tokens` DISABLE KEYS */;
+INSERT INTO `users_tokens` VALUES
+(25,1,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6Ikp1bmlvciBQcm9ncmFtbWVyIiwiZGl2aXNpIjoiQnVzc2luZXNzIFBlZm9ybWFuY2UgU3VwcG9ydCBHcm91cCIsImJhZ2lhbiI6IklUIE1hbmFnZW1lbnQiLCJpYXQiOjE3ODkyODY1NzgsImV4cCI6MTc4OTI5NzM3OH0.PxXTLjsPnVzX7gCpLrVxHd3wnfptFQL0_5Vos00fR_U',NULL,'unknowns','2026-09-13 08:03:58','2026-09-13 08:02:58','Deni Lazor','2026-09-13 08:02:58',NULL),
+(26,1,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6Ikp1bmlvciBQcm9ncmFtbWVyIiwiZGl2aXNpIjoiQnVzc2luZXNzIFBlZm9ybWFuY2UgU3VwcG9ydCBHcm91cCIsImJhZ2lhbiI6IklUIE1hbmFnZW1lbnQiLCJpYXQiOjE3ODkyODY1ODUsImV4cCI6MTc4OTI5NzM4NX0.l6jyoN2Xyzitm7lFusOHNHrU40ALGSbATBfsckjcHYw',NULL,'unknowns','2026-09-13 08:04:06','2026-09-13 08:03:06','Deni Lazor','2026-09-13 08:03:05',NULL),
+(27,1,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6Ikp1bmlvciBQcm9ncmFtbWVyIiwiZGl2aXNpIjoiQnVzc2luZXNzIFBlZm9ybWFuY2UgU3VwcG9ydCBHcm91cCIsImJhZ2lhbiI6IklUIE1hbmFnZW1lbnQiLCJpYXQiOjE3ODkyODY1OTQsImV4cCI6MTc4OTI5NzM5NH0.ovc1h8AeEBiEemXHFsgkXIMrWkzxpB-ZxZ4o-Ob8NVA',NULL,'unknowns','2026-09-13 08:04:15','2026-09-13 08:03:15','Deni Lazor','2026-09-13 08:03:14',NULL),
+(28,1,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6Ikp1bmlvciBQcm9ncmFtbWVyIiwiZGl2aXNpIjoiQnVzc2luZXNzIFBlZm9ybWFuY2UgU3VwcG9ydCBHcm91cCIsImJhZ2lhbiI6IklUIE1hbmFnZW1lbnQiLCJpYXQiOjE3ODkyODY2NTUsImV4cCI6MTc4OTI5NzQ1NX0.nW0b5psS12SExJuWhtrj4hl4DiFaa45jbXigJ5DKl9Q',NULL,'unknowns','2026-09-13 08:05:15','2026-09-13 08:04:15','Deni Lazor','2026-09-13 08:04:15',NULL);
 /*!40000 ALTER TABLE `users_tokens` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -768,4 +779,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-09-13  2:04:15
+-- Dump completed on 2026-09-13 22:58:31

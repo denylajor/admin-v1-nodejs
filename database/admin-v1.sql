@@ -426,7 +426,7 @@ LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
 INSERT INTO `user` VALUES
 (1,1,1,'superadmin','999999','$2b$10$LSwgadr1AGgDBa7YSVa8TOmqicy/i3xYQmegA3Dz3KcQTAY7/8TB2',NULL,NULL,1,NULL,'superadmin','2026-07-12 15:15:31','Deni Lazor'),
-(11,1,1,'saulpaulus','000666','$2b$10$gvMLwXsxs5v2dIrX4MolaOT517D8aRhAWFHdDKO5l9vZPm05/cKQS',NULL,NULL,1,'2026-09-13 15:14:36','Deni Lazor','2026-09-13 15:14:36','Deni Lazor');
+(11,5,1,'saulpaulus','000666','$2b$10$gvMLwXsxs5v2dIrX4MolaOT517D8aRhAWFHdDKO5l9vZPm05/cKQS',NULL,NULL,1,'2026-09-13 15:14:36','Deni Lazor','2026-09-13 15:14:36','Deni Lazor');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -779,4 +779,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-09-13 22:58:31
+-- Dump completed on 2026-09-14 21:53:21
