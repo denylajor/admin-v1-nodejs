@@ -1200,7 +1200,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6Ikp1bmlvciBQcm9ncmFtbWVyIiwiZGl2aXNpIjoiQnVzc2luZXNzIFBlZm9ybWFuY2UgU3VwcG9ydCBHcm91cCIsImJhZ2lhbiI6IklUIE1hbmFnZW1lbnQiLCJpYXQiOjE3ODkzNzU0MTUsImV4cCI6MTc4OTM4NjIxNX0._sGu3yXqiXdDYegaTPOcWyKYmO6cNq-k0H8a39Jp4C0",
+                  "value": "",
                   "type": "string"
                 }
               ]
@@ -1219,111 +1219,17 @@
               ]
             }
           },
-          "response": [
-            {
-              "name": "Response Success",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "http://192.168.1.8:3000/api/Permission/1",
-                  "protocol": "http",
-                  "host": [
-                    "192",
-                    "168",
-                    "1",
-                    "8"
-                  ],
-                  "port": "3000",
-                  "path": [
-                    "api",
-                    "Permission",
-                    "1"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "X-Powered-By",
-                  "value": "Express",
-                  "name": "X-Powered-By",
-                  "description": "",
-                  "type": "text"
-                },
-                {
-                  "key": "Vary",
-                  "value": "Origin",
-                  "name": "Vary",
-                  "description": "",
-                  "type": "text"
-                },
-                {
-                  "key": "Access-Control-Allow-Credentials",
-                  "value": "true",
-                  "name": "Access-Control-Allow-Credentials",
-                  "description": "",
-                  "type": "text"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8",
-                  "name": "Content-Type",
-                  "description": "",
-                  "type": "text"
-                },
-                {
-                  "key": "Content-Length",
-                  "value": "1103",
-                  "name": "Content-Length",
-                  "description": "",
-                  "type": "text"
-                },
-                {
-                  "key": "ETag",
-                  "value": "W/\"44f-0u3xfzGWtj05NWoOeAtKdsTkD6E\"",
-                  "name": "ETag",
-                  "description": "",
-                  "type": "text"
-                },
-                {
-                  "key": "Date",
-                  "value": "Sun, 19 Jul 2026 12:41:24 GMT",
-                  "name": "Date",
-                  "description": "",
-                  "type": "text"
-                },
-                {
-                  "key": "Connection",
-                  "value": "keep-alive",
-                  "name": "Connection",
-                  "description": "",
-                  "type": "text"
-                },
-                {
-                  "key": "Keep-Alive",
-                  "value": "timeout=5",
-                  "name": "Keep-Alive",
-                  "description": "",
-                  "type": "text"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"responseCode\": 200,\n    \"responseMessage\": \"Data Parent Menu berhasil didapatkan\",\n    \"data\": [\n        {\n            \"id_menu\": 1,\n            \"id_permission\": 1,\n            \"id_jabatan\": 1,\n            \"nama_menu\": \"Master Data\",\n            \"url_menu\": \"#\",\n            \"parent_id\": 0,\n            \"sort_order\": 1,\n            \"perm_view\": 1,\n            \"perm_insert\": 1,\n            \"perm_update\": 1,\n            \"perm_delete\": 1,\n            \"perm_approv\": 1,\n            \"show_menu\": 1,\n            \"created_at\": \"2026-07-12T17:07:38.000Z\",\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-12T10:07:38.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 3,\n            \"id_permission\": 3,\n            \"id_jabatan\": 1,\n            \"nama_menu\": \"Master User\",\n            \"url_menu\": \"#\",\n            \"parent_id\": 0,\n            \"sort_order\": 2,\n            \"perm_view\": 1,\n            \"perm_insert\": 1,\n            \"perm_update\": 1,\n            \"perm_delete\": 1,\n            \"perm_approv\": 1,\n            \"show_menu\": 1,\n            \"created_at\": \"2026-07-12T17:43:42.000Z\",\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-12T10:43:42.000Z\",\n            \"updated_by\": null\n        },\n        {\n            \"id_menu\": 4,\n            \"id_permission\": 4,\n            \"id_jabatan\": 1,\n            \"nama_menu\": \"Master Unit Kerja\",\n            \"url_menu\": \"#\",\n            \"parent_id\": 0,\n            \"sort_order\": 2,\n            \"perm_view\": 1,\n            \"perm_insert\": 1,\n            \"perm_update\": 1,\n            \"perm_delete\": 1,\n            \"perm_approv\": 1,\n            \"show_menu\": 1,\n            \"created_at\": \"2026-07-12T21:14:50.000Z\",\n            \"created_by\": \"Superadmin\",\n            \"update_at\": \"2026-07-12T14:14:50.000Z\",\n            \"updated_by\": null\n        }\n    ]\n}"
-            }
-          ]
+          "response": []
         },
         {
-          "name": "getAllPermissionParentMenu",
+          "name": "getAllPermissionMenu",
           "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6Ikp1bmlvciBQcm9ncmFtbWVyIiwiZGl2aXNpIjoiQnVzc2luZXNzIFBlZm9ybWFuY2UgU3VwcG9ydCBHcm91cCIsImJhZ2lhbiI6IklUIE1hbmFnZW1lbnQiLCJpYXQiOjE3ODkzOTE3MjksImV4cCI6MTc4OTQwMjUyOX0.5Dmf3G6fpbmSJ2xJxArmmoQHSRIztPIShfpOTZ9Z3j8",
+                  "value": "",
                   "type": "string"
                 }
               ]
@@ -1331,7 +1237,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{local}}/api/Permission/PermissionUserSetting/getAllPermissionMenu",
+              "raw": "{{local}}/api/Permission/PermissionUserSetting/getAllPermissionMenu/4",
               "host": [
                 "{{local}}"
               ],
@@ -1339,7 +1245,8 @@
                 "api",
                 "Permission",
                 "PermissionUserSetting",
-                "getAllPermissionMenu"
+                "getAllPermissionMenu",
+                "4"
               ]
             }
           },
@@ -1353,7 +1260,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJzdXBlcmFkbWluIiwicm9sZSI6Ikp1bmlvciBQcm9ncmFtbWVyIiwiZGl2aXNpIjoiQnVzc2luZXNzIFBlZm9ybWFuY2UgU3VwcG9ydCBHcm91cCIsImJhZ2lhbiI6IklUIE1hbmFnZW1lbnQiLCJpYXQiOjE3ODkzOTE3MjksImV4cCI6MTc4OTQwMjUyOX0.5Dmf3G6fpbmSJ2xJxArmmoQHSRIztPIShfpOTZ9Z3j8",
+                  "value": "",
                   "type": "string"
                 }
               ]
@@ -1370,6 +1277,46 @@
                 "Permission",
                 "getAllMenuByUser",
                 "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updatePermissionUser",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"user\": \"Deni Lazor\",\n    \"date\": \"2026-09-16 04:49:31\",\n    \"data\": [\n        {\n            \"id_menu\": 1,\n            \"perm_view\": 1,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        },\n        {\n            \"id_menu\": 2,\n            \"perm_view\": 1,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        },\n        {\n            \"id_menu\": 3,\n            \"perm_view\": 1,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        },\n        {\n            \"id_menu\": 9,\n            \"perm_view\": 1,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        },\n        {\n            \"id_menu\": 10,\n            \"perm_view\": 1,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        },\n        {\n            \"id_menu\": 4,\n            \"perm_view\": 0,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        },\n        {\n            \"id_menu\": 5,\n            \"perm_view\": 0,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        },\n        {\n            \"id_menu\": 6,\n            \"perm_view\": 0,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        },\n        {\n            \"id_menu\": 7,\n            \"perm_view\": 0,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        },\n        {\n            \"id_menu\": 8,\n            \"perm_view\": 0,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        },\n        {\n            \"id_menu\": 17,\n            \"perm_view\": 0,\n            \"perm_insert\": 0,\n            \"perm_update\": 0,\n            \"perm_approv\": 0,\n            \"perm_delete\": 0\n        }\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local}}/api/Permission/PermissionUserSetting/updatePermissionUser/4",
+              "host": [
+                "{{local}}"
+              ],
+              "path": [
+                "api",
+                "Permission",
+                "PermissionUserSetting",
+                "updatePermissionUser",
+                "4"
               ]
             }
           },

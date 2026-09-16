@@ -99,7 +99,7 @@ CREATE TABLE `master_bagian` (
   `nama_bagian` varchar(50) NOT NULL,
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
-  `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_bagian`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -132,7 +132,7 @@ CREATE TABLE `master_divisi` (
   `kode_divisi` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '-',
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
-  `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_divisi`),
   UNIQUE KEY `master_divisi_unique` (`kode_divisi`)
@@ -166,7 +166,7 @@ CREATE TABLE `master_groupuker` (
   `nama_groupuker` varchar(50) NOT NULL,
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
-  `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_groupuker`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -201,7 +201,7 @@ CREATE TABLE `master_jabatan` (
   `nama_jabatan` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
-  `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_jabatan`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -237,7 +237,7 @@ CREATE TABLE `master_unitkerja` (
   `kode_unitkerja` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
-  `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   PRIMARY KEY (`id_unitkerja`),
   UNIQUE KEY `master_unitkerja_unique` (`kode_unitkerja`)
@@ -269,16 +269,17 @@ DROP TABLE IF EXISTS `menu`;
 CREATE TABLE `menu` (
   `id_menu` bigint NOT NULL AUTO_INCREMENT,
   `nama_menu` varchar(50) NOT NULL,
-  `url_menu` varchar(50) NOT NULL,
+  `url_menu` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '#',
   `parent_id` bigint NOT NULL DEFAULT '0',
   `sort_order` bigint NOT NULL DEFAULT '0',
   `show_menu` bigint NOT NULL DEFAULT '0',
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
-  `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_menu`),
-  KEY `idx_menu_url_show_sort` (`url_menu`,`show_menu`,`sort_order`)
+  KEY `idx_menu_url_show_sort` (`url_menu`,`show_menu`,`sort_order`),
+  KEY `menu_url_menu_IDX` (`url_menu`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -324,10 +325,11 @@ CREATE TABLE `role_permission` (
   `perm_approv` bigint NOT NULL DEFAULT '0',
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
-  `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`id_permission`)
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`id_permission`),
+  KEY `role_permission_id_jabatan_IDX` (`id_jabatan`,`id_menu`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=111 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -348,7 +350,29 @@ INSERT INTO `role_permission` VALUES
 (8,1,8,1,1,1,1,1,NULL,'superadmin','2026-07-19 12:10:56',NULL),
 (9,1,9,1,1,1,1,1,NULL,'superadmin','2026-07-19 12:10:56',NULL),
 (10,1,10,1,1,1,1,1,NULL,'superadmin','2026-07-19 12:10:56',NULL),
-(11,1,17,1,1,1,1,1,NULL,'superadmin','2026-07-19 12:10:56',NULL);
+(11,1,17,1,1,1,1,1,NULL,'superadmin','2026-07-19 12:10:56',NULL),
+(23,4,3,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(24,4,1,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(25,4,17,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(26,4,6,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(27,4,10,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(28,4,7,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(29,4,9,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(30,4,5,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(31,4,4,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(32,4,2,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(33,4,8,0,0,0,0,0,'2026-09-16 04:49:31','Deni Lazor','2026-09-16 05:32:49','Deni Lazor'),
+(100,5,1,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor'),
+(101,5,2,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor'),
+(102,5,3,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor'),
+(103,5,9,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor'),
+(104,5,10,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor'),
+(105,5,4,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor'),
+(106,5,5,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor'),
+(107,5,6,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor'),
+(108,5,7,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor'),
+(109,5,8,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor'),
+(110,5,17,1,0,0,0,0,'2026-09-16 17:42:40','Deni Lazor','2026-09-16 17:42:40','Deni Lazor');
 /*!40000 ALTER TABLE `role_permission` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -410,7 +434,7 @@ CREATE TABLE `user` (
   `is_active` bigint NOT NULL DEFAULT '0',
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
-  `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_user`),
   UNIQUE KEY `user_username_IDX` (`username`) USING BTREE
@@ -449,7 +473,7 @@ CREATE TABLE `user_profile` (
   `alamat` text,
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) NOT NULL,
-  `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_profile`),
   UNIQUE KEY `user_profile_id_user_IDX` (`id_user`) USING BTREE
@@ -487,7 +511,7 @@ CREATE TABLE `users_tokens` (
   `expired_at` datetime DEFAULT NULL,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `created_by` varchar(255) NOT NULL,
-  `update_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_token`),
   KEY `user_id` (`user_id`),
@@ -527,7 +551,7 @@ SET character_set_client = utf8mb4;
  NULL AS `nama_divisi`,
  NULL AS `created_at`,
  NULL AS `created_by`,
- NULL AS `update_at`,
+ NULL AS `updated_at`,
  NULL AS `updated_by` */;
 SET character_set_client = @saved_cs_client;
 
@@ -548,7 +572,7 @@ SET character_set_client = utf8mb4;
  NULL AS `nama_jabatan`,
  NULL AS `created_at`,
  NULL AS `created_by`,
- NULL AS `update_at`,
+ NULL AS `updated_at`,
  NULL AS `updated_by` */;
 SET character_set_client = @saved_cs_client;
 
@@ -570,7 +594,7 @@ SET character_set_client = utf8mb4;
  NULL AS `show_menu`,
  NULL AS `created_at`,
  NULL AS `created_by`,
- NULL AS `update_at`,
+ NULL AS `updated_at`,
  NULL AS `updated_by` */;
 SET character_set_client = @saved_cs_client;
 
@@ -590,7 +614,7 @@ SET character_set_client = utf8mb4;
  NULL AS `kode_unitkerja`,
  NULL AS `created_at`,
  NULL AS `created_by`,
- NULL AS `update_at`,
+ NULL AS `updated_at`,
  NULL AS `updated_by` */;
 SET character_set_client = @saved_cs_client;
 
@@ -625,7 +649,7 @@ SET character_set_client = utf8mb4;
  NULL AS `last_seen`,
  NULL AS `created_at`,
  NULL AS `created_by`,
- NULL AS `update_at`,
+ NULL AS `updated_at`,
  NULL AS `updated_by` */;
 SET character_set_client = @saved_cs_client;
 
@@ -654,7 +678,7 @@ SET character_set_client = utf8mb4;
  NULL AS `show_menu`,
  NULL AS `created_at`,
  NULL AS `created_by`,
- NULL AS `update_at`,
+ NULL AS `updated_at`,
  NULL AS `updated_by` */;
 SET character_set_client = @saved_cs_client;
 
@@ -674,8 +698,8 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = utf8mb4 */;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_masterbagian` AS select `a`.`id_bagian` AS `id_bagian`,`a`.`id_divisi` AS `id_divisi`,`a`.`nama_bagian` AS `nama_bagian`,`b`.`nama_divisi` AS `nama_divisi`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from (`master_bagian` `a` left join `master_divisi` `b` on((`a`.`id_divisi` = `b`.`id_divisi`))) */;
+/*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
+/*!50001 VIEW `v_masterbagian` AS select `a`.`id_bagian` AS `id_bagian`,`a`.`id_divisi` AS `id_divisi`,`a`.`nama_bagian` AS `nama_bagian`,`b`.`nama_divisi` AS `nama_divisi`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`updated_at` AS `updated_at`,`a`.`updated_by` AS `updated_by` from (`master_bagian` `a` left join `master_divisi` `b` on((`a`.`id_divisi` = `b`.`id_divisi`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -693,7 +717,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_masterjabatan` AS select `a`.`id_jabatan` AS `id_jabatan`,`a`.`id_bagian` AS `id_bagian`,`b`.`id_divisi` AS `id_divisi`,`c`.`nama_divisi` AS `nama_divisi`,`b`.`nama_bagian` AS `nama_bagian`,`a`.`nama_jabatan` AS `nama_jabatan`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from ((`master_jabatan` `a` left join `master_bagian` `b` on((`a`.`id_bagian` = `b`.`id_bagian`))) left join `master_divisi` `c` on((`b`.`id_divisi` = `c`.`id_divisi`))) */;
+/*!50001 VIEW `v_masterjabatan` AS select `a`.`id_jabatan` AS `id_jabatan`,`a`.`id_bagian` AS `id_bagian`,`b`.`id_divisi` AS `id_divisi`,`c`.`nama_divisi` AS `nama_divisi`,`b`.`nama_bagian` AS `nama_bagian`,`a`.`nama_jabatan` AS `nama_jabatan`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`updated_at` AS `updated_at`,`a`.`updated_by` AS `updated_by` from ((`master_jabatan` `a` left join `master_bagian` `b` on((`a`.`id_bagian` = `b`.`id_bagian`))) left join `master_divisi` `c` on((`b`.`id_divisi` = `c`.`id_divisi`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -711,7 +735,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_mastermenu` AS select `a`.`id_menu` AS `id_menu`,`a`.`nama_menu` AS `nama_menu`,`a`.`parent_id` AS `parent_id`,`a`.`url_menu` AS `url_menu`,ifnull(`b`.`nama_menu`,'-') AS `parent_menu`,`a`.`sort_order` AS `sort_order`,`a`.`show_menu` AS `show_menu`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from (`menu` `a` left join `menu` `b` on((`a`.`parent_id` = `b`.`id_menu`))) */;
+/*!50001 VIEW `v_mastermenu` AS select `a`.`id_menu` AS `id_menu`,`a`.`nama_menu` AS `nama_menu`,`a`.`parent_id` AS `parent_id`,`a`.`url_menu` AS `url_menu`,ifnull(`b`.`nama_menu`,'-') AS `parent_menu`,`a`.`sort_order` AS `sort_order`,`a`.`show_menu` AS `show_menu`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`updated_at` AS `updated_at`,`a`.`updated_by` AS `updated_by` from (`menu` `a` left join `menu` `b` on((`a`.`parent_id` = `b`.`id_menu`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -729,7 +753,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_masterunitkerja` AS select `a`.`id_unitkerja` AS `id_unitkerja`,`a`.`id_groupuker` AS `id_groupuker`,`b`.`nama_groupuker` AS `nama_groupuker`,`a`.`nama_unitkerja` AS `nama_unitkerja`,`a`.`kode_unitkerja` AS `kode_unitkerja`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`b`.`update_at` AS `update_at`,`b`.`updated_by` AS `updated_by` from (`master_unitkerja` `a` join `master_groupuker` `b` on((`a`.`id_groupuker` = `b`.`id_groupuker`))) */;
+/*!50001 VIEW `v_masterunitkerja` AS select `a`.`id_unitkerja` AS `id_unitkerja`,`a`.`id_groupuker` AS `id_groupuker`,`b`.`nama_groupuker` AS `nama_groupuker`,`a`.`nama_unitkerja` AS `nama_unitkerja`,`a`.`kode_unitkerja` AS `kode_unitkerja`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`b`.`updated_at` AS `updated_at`,`b`.`updated_by` AS `updated_by` from (`master_unitkerja` `a` join `master_groupuker` `b` on((`a`.`id_groupuker` = `b`.`id_groupuker`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -747,7 +771,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_masteruser` AS select `a`.`id_user` AS `id_user`,`a`.`id_jabatan` AS `id_jabatan`,`a`.`id_unitkerja` AS `id_unitkerja`,`f`.`nama_lengkap` AS `nama_lengkap`,`a`.`username` AS `username`,`a`.`pn` AS `pn`,`a`.`password` AS `password`,`a`.`old_password` AS `old_password`,`f`.`email` AS `email`,`f`.`no_telp` AS `no_telp`,`f`.`jenis_kelamin` AS `jenis_kelamin`,`f`.`alamat` AS `alamat`,`d`.`nama_divisi` AS `nama_divisi`,`c`.`nama_bagian` AS `nama_bagian`,`b`.`nama_jabatan` AS `nama_jabatan`,`e`.`nama_unitkerja` AS `nama_unitkerja`,`g`.`nama_groupuker` AS `nama_groupuker`,`e`.`kode_unitkerja` AS `kode_unitkerja`,`a`.`is_active` AS `is_active`,`a`.`last_seen` AS `last_seen`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from ((((((`user` `a` join `master_jabatan` `b` on((`a`.`id_jabatan` = `b`.`id_jabatan`))) join `master_bagian` `c` on((`b`.`id_bagian` = `c`.`id_bagian`))) join `master_divisi` `d` on((`c`.`id_divisi` = `d`.`id_divisi`))) join `master_unitkerja` `e` on((`a`.`id_unitkerja` = `e`.`id_unitkerja`))) left join `user_profile` `f` on((`a`.`id_user` = `f`.`id_user`))) join `master_groupuker` `g` on((`e`.`id_groupuker` = `g`.`id_groupuker`))) */;
+/*!50001 VIEW `v_masteruser` AS select `a`.`id_user` AS `id_user`,`a`.`id_jabatan` AS `id_jabatan`,`a`.`id_unitkerja` AS `id_unitkerja`,`f`.`nama_lengkap` AS `nama_lengkap`,`a`.`username` AS `username`,`a`.`pn` AS `pn`,`a`.`password` AS `password`,`a`.`old_password` AS `old_password`,`f`.`email` AS `email`,`f`.`no_telp` AS `no_telp`,`f`.`jenis_kelamin` AS `jenis_kelamin`,`f`.`alamat` AS `alamat`,`d`.`nama_divisi` AS `nama_divisi`,`c`.`nama_bagian` AS `nama_bagian`,`b`.`nama_jabatan` AS `nama_jabatan`,`e`.`nama_unitkerja` AS `nama_unitkerja`,`g`.`nama_groupuker` AS `nama_groupuker`,`e`.`kode_unitkerja` AS `kode_unitkerja`,`a`.`is_active` AS `is_active`,`a`.`last_seen` AS `last_seen`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`updated_at` AS `updated_at`,`a`.`updated_by` AS `updated_by` from ((((((`user` `a` join `master_jabatan` `b` on((`a`.`id_jabatan` = `b`.`id_jabatan`))) join `master_bagian` `c` on((`b`.`id_bagian` = `c`.`id_bagian`))) join `master_divisi` `d` on((`c`.`id_divisi` = `d`.`id_divisi`))) join `master_unitkerja` `e` on((`a`.`id_unitkerja` = `e`.`id_unitkerja`))) left join `user_profile` `f` on((`a`.`id_user` = `f`.`id_user`))) join `master_groupuker` `g` on((`e`.`id_groupuker` = `g`.`id_groupuker`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -765,7 +789,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_permissionuser` AS select `a`.`id_menu` AS `id_menu`,`b`.`id_permission` AS `id_permission`,`b`.`id_jabatan` AS `id_jabatan`,ifnull(`c`.`nama_menu`,'-') AS `parentMenu`,`a`.`nama_menu` AS `nama_menu`,`a`.`url_menu` AS `url_menu`,`a`.`parent_id` AS `parent_id`,`a`.`sort_order` AS `sort_order`,`b`.`perm_view` AS `perm_view`,`b`.`perm_insert` AS `perm_insert`,`b`.`perm_update` AS `perm_update`,`b`.`perm_delete` AS `perm_delete`,`b`.`perm_approv` AS `perm_approv`,`a`.`show_menu` AS `show_menu`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`update_at` AS `update_at`,`a`.`updated_by` AS `updated_by` from ((`menu` `a` join `role_permission` `b` on((`a`.`id_menu` = `b`.`id_menu`))) left join `menu` `c` on((`a`.`parent_id` = `c`.`id_menu`))) */;
+/*!50001 VIEW `v_permissionuser` AS select `a`.`id_menu` AS `id_menu`,`b`.`id_permission` AS `id_permission`,`b`.`id_jabatan` AS `id_jabatan`,ifnull(`c`.`nama_menu`,'-') AS `parentMenu`,`a`.`nama_menu` AS `nama_menu`,`a`.`url_menu` AS `url_menu`,`a`.`parent_id` AS `parent_id`,`a`.`sort_order` AS `sort_order`,`b`.`perm_view` AS `perm_view`,`b`.`perm_insert` AS `perm_insert`,`b`.`perm_update` AS `perm_update`,`b`.`perm_delete` AS `perm_delete`,`b`.`perm_approv` AS `perm_approv`,`a`.`show_menu` AS `show_menu`,`a`.`created_at` AS `created_at`,`a`.`created_by` AS `created_by`,`a`.`updated_at` AS `updated_at`,`a`.`updated_by` AS `updated_by` from ((`menu` `a` left join `role_permission` `b` on((`a`.`id_menu` = `b`.`id_menu`))) left join `menu` `c` on((`a`.`parent_id` = `c`.`id_menu`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -779,4 +803,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-09-14 21:53:21
+-- Dump completed on 2026-09-17  1:56:14

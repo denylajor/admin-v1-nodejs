@@ -8,15 +8,19 @@ router.get(
   AuthMiddleware,
   PermissionController.getAllMenuByUser,
 );
-
 router.get(
   "/:id",
   AuthMiddleware,
   PermissionController.getPermissionParentMenu,
 );
 router.get(
-  "/PermissionUserSetting/getAllPermissionMenu",
+  "/PermissionUserSetting/getAllPermissionMenu/:idJabatan",
   AuthMiddleware,
   PermissionController.PermissionUserSetting,
+);
+router.patch(
+  "/PermissionUserSetting/updatePermissionUser/:idJabatan",
+  AuthMiddleware,
+  PermissionController.updatePermissionUser,
 );
 export default router;
