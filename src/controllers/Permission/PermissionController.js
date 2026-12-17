@@ -47,6 +47,7 @@ async function getPermissionParentMenu(req, res) {
             url_menu: child.url_menu,
             perm_view: child.perm_view,
             perm_insert: child.perm_insert,
+            perm_update: child.perm_update,
             perm_edit: child.perm_edit,
             perm_delete: child.perm_delete,
             perm_approv: child.perm_approv,
