@@ -15,7 +15,7 @@ export default {
       },
 
       kode_divisi: {
-        type: Sequelize.STRING(10),
+        type: Sequelize.STRING(100),
         allowNull: false,
         defaultValue: "-",
       },
@@ -37,6 +37,11 @@ export default {
       updated_by: {
         type: Sequelize.STRING(255),
       },
+    });
+
+    await queryInterface.addIndex("master_divisi", ["kode_divisi"], {
+      name: "master_divisi_unique",
+      unique: true,
     });
   },
 

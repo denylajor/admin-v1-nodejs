@@ -17,6 +17,7 @@ export default {
       url_menu: {
         type: Sequelize.STRING(50),
         allowNull: false,
+        defaultValue: "#",
       },
 
       parent_id: {
@@ -54,6 +55,15 @@ export default {
       updated_by: {
         type: Sequelize.STRING(255),
       },
+    });
+
+    await queryInterface.addIndex("menu", ["url_menu", "show_menu", "sort_order"], {
+      name: "idx_menu_url_show_sort",
+    });
+
+    await queryInterface.addIndex("menu", ["url_menu"], {
+      name: "menu_url_menu_IDX",
+      using: "BTREE",
     });
   },
 

@@ -12,10 +12,14 @@ export default {
       user_id: {
         type: Sequelize.BIGINT,
         references: {
-          model: "users",
+          model: "user",
           key: "id_user",
         },
         onDelete: "CASCADE",
+      },
+
+      token: {
+        type: Sequelize.TEXT,
       },
 
       refresh_token: {
@@ -23,7 +27,7 @@ export default {
       },
 
       device: {
-        type: Sequelize.TEXT,
+        type: Sequelize.STRING(100),
       },
 
       expired_at: Sequelize.DATE,

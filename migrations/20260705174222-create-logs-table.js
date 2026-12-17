@@ -12,7 +12,7 @@ export default {
       user_id: {
         type: Sequelize.BIGINT,
         references: {
-          model: "users",
+          model: "user",
           key: "id_user",
         },
       },

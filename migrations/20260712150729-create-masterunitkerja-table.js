@@ -10,7 +10,7 @@ export default {
       },
 
       id_groupuker: {
-        type: Sequelize.BIGINT(5),
+        type: Sequelize.BIGINT,
         allowNull: false,
         defaultValue: 1,
       },
@@ -21,7 +21,7 @@ export default {
       },
 
       kode_unitkerja: {
-        type: Sequelize.STRING(10),
+        type: Sequelize.STRING(100),
         allowNull: false,
       },
 
@@ -42,6 +42,11 @@ export default {
       updated_by: {
         type: Sequelize.STRING(255),
       },
+    });
+
+    await queryInterface.addIndex("master_unitkerja", ["kode_unitkerja"], {
+      name: "master_unitkerja_unique",
+      unique: true,
     });
   },
 

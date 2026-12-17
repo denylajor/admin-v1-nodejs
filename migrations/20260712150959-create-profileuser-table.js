@@ -54,6 +54,12 @@ export default {
         type: Sequelize.STRING(255),
       },
     });
+
+    await queryInterface.addIndex("user_profile", ["id_user"], {
+      name: "user_profile_id_user_IDX",
+      unique: true,
+      using: "BTREE",
+    });
   },
 
   async down(queryInterface) {

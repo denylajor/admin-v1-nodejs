@@ -69,6 +69,11 @@ export default {
         type: Sequelize.STRING(255),
       },
     });
+
+    await queryInterface.addIndex("role_permission", ["id_jabatan", "id_menu"], {
+      name: "role_permission_id_jabatan_IDX",
+      using: "BTREE",
+    });
   },
 
   async down(queryInterface) {
