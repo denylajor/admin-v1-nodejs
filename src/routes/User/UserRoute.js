@@ -4,7 +4,7 @@ import AuthMiddleware from "../../middlewares/AuthMiddleware.js";
 
 const router = express.Router();
 router.get("/", AuthMiddleware, UserController.getAllUser);
-router.post("/addMasterUser", UserController.addMasterUser);
+router.post("/addMasterUser", AuthMiddleware, UserController.addMasterUser);
 router.patch(
   "/updateMasterUser/:id",
   AuthMiddleware,
